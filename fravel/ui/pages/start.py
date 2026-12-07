@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import date
+from typing import Any
 
 from nicegui import events, ui
 
@@ -31,8 +32,8 @@ def open_demo() -> None:
 async def handle_import(ev: events.UploadEventArguments) -> None:
     raw = await ev.file.read()
     ok, data = validate_import(raw)
-    if not ok:
-        ui.notify(data, type="negative")
+    if not ok or not isinstance(data, dict):
+        ui.notify(str(data), type="negative")
         return
     b = from_dict(data)
     db.save(b, "You", "Imported from a file")
@@ -80,7 +81,7 @@ def wizard_page() -> None:
     d: dict = {"kind": "solo", "travellers": [{"nickname": "", "passport": "", "expiry": ""}], "dest": "Japan", "dest_name": "",
                "stops": [{"city": "Tokyo", "nights": 4}, {"city": "Kyoto", "nights": 3}], "start": add_days(today, 120).isoformat(),
                "long_flight": True, "level": "balanced", "pace": "balanced", "interests": ["c", "f"], "food_need": "", "step_free": False}
-    st = {"step": 0, "errors": {}}
+    st: dict[str, Any] = {"step": 0, "errors": {}}
     main = shell()
 
     def step_fields(i: int) -> set[str]:
@@ -245,6 +246,10 @@ def join_page(token: str) -> None:
         not_found()
         return
     b = db.load(trip.id)
+    if not b:
+        from fravel.ui.components import not_found
+        not_found()
+        return
     main = shell()
     with main:
         with ui.element("div").classes("card").style("max-width:640px;margin:0 auto"):
@@ -255,6 +260,8 @@ def join_page(token: str) -> None:
                     state.add_trip(trip.id)
                     state.set_me(trip.id, t.id)
                     b2 = db.load(trip.id)
+                    if not b2:
+                        return
                     trav = b2.traveller(t.id)
                     if trav:
                         trav.device_id = state.device()

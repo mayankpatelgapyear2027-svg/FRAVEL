@@ -104,6 +104,7 @@ a{color:var(--blue);text-underline-offset:3px}
 .slide{animation:slide .35s ease}@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .opt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:60px;display:grid;gap:2px;text-align:start;cursor:pointer;color:var(--ink)}
 .opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--soft)}
+.opt.rec{border-width:2px;border-color:var(--grn)}.opt .price{font:700 18px "Zen Kaku Gothic New","Noto Sans",system-ui,sans-serif;color:var(--ink)}.opt .price small{font:400 12px "Noto Sans",system-ui,sans-serif;color:var(--mut)}
 .opt b{font-size:15px}.opt span{font-size:13px;color:var(--mut)}
 .tg{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;cursor:pointer;color:var(--ink)}
 .tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

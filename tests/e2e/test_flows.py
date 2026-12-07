@@ -84,7 +84,7 @@ def test_wizard_creates_trip(page, server):
 def test_wizard_blocks_missing_passport(page, server):
     page.goto(server + "/new")
     page.click("#next")
-    assert page.get_by_role("alert").first.is_visible()
+    page.get_by_role("alert").first.wait_for()
     assert "passport" in page.get_by_role("alert").first.inner_text().lower()
 
 
@@ -136,3 +136,30 @@ def test_share_link_join(page, server, browser):
     p2.goto(f"{server}/trip/{tid}/papers")
     assert p2.get_by_text("Only my to-dos", exact=True).count() == 1
     other.close()
+
+
+def test_booking_screen_books_a_city(page, server):
+    tid = demo(page, server)
+    page.goto(f"{server}/trip/{tid}/stays")
+    assert "1 of 3 cities booked" in page.locator("#stays-progress").inner_text()
+    assert page.get_by_text("Recommended", exact=False).first.is_visible()
+    page.click("#book1")
+    dlg = page.get_by_role("dialog")
+    dlg.get_by_label("Booking reference (optional)").fill("KY-123")
+    page.click("#save-booking")
+    page.get_by_text("2 of 3 cities booked").wait_for()
+    assert "KY-123" in page.locator("#main").inner_text()
+
+
+def test_change_time_in_place(page, server):
+    tid = demo(page, server)
+    page.goto(f"{server}/trip/{tid}/plan?day=1")
+    page.wait_for_timeout(500)
+    page.locator(".q-expansion-item").last.click()
+    page.get_by_role("button", name="Change time").last.click()
+    dlg = page.get_by_role("dialog")
+    dlg.get_by_label("Start").fill("21:30")
+    page.click("#save-time")
+    page.wait_for_timeout(800)
+    assert not page.get_by_role("dialog").is_visible()
+    assert "21:30" in page.locator(".tl").inner_text()

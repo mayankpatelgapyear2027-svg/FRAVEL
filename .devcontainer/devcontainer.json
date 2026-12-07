@@ -1,0 +1,8 @@
+{
+  "name": "FRAVEL",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -e '.[dev]'",
+  "postAttachCommand": "python -m fravel.app",
+  "forwardPorts": [8080],
+  "portsAttributes": {"8080": {"label": "FRAVEL", "onAutoForward": "openBrowser"}}
+}

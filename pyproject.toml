@@ -39,3 +39,6 @@ ignore = ["E501"]
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+# UI callbacks use the `lambda: (a(), b())` idiom on purpose; the tuple is thrown away.
+disable_error_code = ["func-returns-value"]

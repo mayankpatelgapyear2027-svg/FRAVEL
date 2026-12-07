@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Any
 
 from nicegui import run, ui
 
@@ -13,7 +14,7 @@ from fravel.data_loader import ref
 from fravel.models import Item, TripBundle
 
 
-def dialog(b: TripBundle, di: int, refresh: Callable[[], None]) -> None:
+def dialog(b: TripBundle, di: int, refresh: Callable[[], Any]) -> None:
     from fravel.ui.components import btn, e, html
     from fravel.ui.pages.common import save
 

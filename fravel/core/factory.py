@@ -16,7 +16,7 @@ def trip_name(dest: str, cities: list[str]) -> str:
 
 def create_bundle(d: dict[str, Any]) -> TripBundle:
     """Build a new trip (with a template day plan) from validated wizard data."""
-    dest = d.get("dest_name").strip() if d.get("dest") == "Other" and d.get("dest_name") else d.get("dest", "Japan")
+    dest = str(d.get("dest_name") or "").strip() if d.get("dest") == "Other" and d.get("dest_name") else str(d.get("dest", "Japan"))
     stops_in = [s for s in d.get("stops", []) if (s.get("city") or "").strip()]
     trip = Trip(name=trip_name(dest, [s["city"].strip() for s in stops_in]), is_group=d.get("kind") == "group", destination=dest,
                 start_date=parse(d.get("start")), budget_level=d.get("level", "balanced"), pace=d.get("pace", "balanced"),

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from datetime import timedelta
+from typing import Any
 
 from nicegui import ui
 
@@ -170,7 +171,7 @@ def money_page(tid: str) -> None:
 
     def add_expense() -> None:
         me = state.me(tid) or (b.travellers[0].id if b.travellers else "")
-        f = {"what": "", "amount": None, "currency": local, "category": "food", "paid_by": me, "split": [t.id for t in b.travellers], "date": today().isoformat()}
+        f: dict[str, Any] = {"what": "", "amount": None, "currency": local, "category": "food", "paid_by": me, "split": [t.id for t in b.travellers], "date": today().isoformat()}
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,460px)"):
             html("<h3>Log a cost</h3>")
             ui.input("What").bind_value(f, "what").props("outlined maxlength=60 autofocus id=exp-what")
@@ -248,14 +249,12 @@ def money_page(tid: str) -> None:
         with ui.element("div").classes("card"):
             btn("Log a cost", add_expense, "ink").props("id=add-expense")
             if b.expenses:
-                rows = []
-                for x in sorted(b.expenses, key=lambda x: (x.spent_on or today()), reverse=True):
-                    rows.append(x)
+                exp_rows = sorted(b.expenses, key=lambda ex: ex.spent_on or today(), reverse=True)
                 with ui.element("div").classes("scroll"):
                     with ui.element("table").classes("t"):
                         html("<tr><th>What</th><th>Paid by</th><th class='num'>Amount</th><th class='num'>€</th><th></th></tr>", tag="thead")
                         with ui.element("tbody"):
-                            for x in rows:
+                            for x in exp_rows:
                                 with ui.element("tr"):
                                     html(f"<b>{e(x.what)}</b><br><span class='fs-xs mut'>{e(fmt(x.spent_on, state.loc()))}</span>", tag="td")
                                     html(e(people.get(x.paid_by, "?")), tag="td")
@@ -306,16 +305,15 @@ def group_page(tid: str, base_url: str = "") -> None:
                         btn("Remove", lambda t=t: remove_person(t), "link")
 
     def remove_person(t: Traveller) -> None:
+        if any(x.paid_by == t.id or t.id in x.split_between.split(",") for x in b.expenses):
+            ui.notify(f"{t.nickname} is part of logged costs. Remove or change those costs first, so nobody's balance is lost.", type="warning")
+            return
         b.travellers.remove(t)
-        for x in b.expenses:
-            ids = [i for i in x.split_between.split(",") if i and i != t.id]
-            x.split_between = ",".join(ids)
-        b.expenses = [x for x in b.expenses if x.paid_by != t.id]
         save(b, f"{t.nickname} left the trip")
         people_box.refresh()
 
     def add_person() -> None:
-        f = {"nickname": "", "passport": ""}
+        f: dict[str, Any] = {"nickname": "", "passport": ""}
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,420px)"):
             html("<h3>Add a traveller</h3><p class='mut fs-s'>A nickname and passport country only.</p>")
             ui.input("Nickname").bind_value(f, "nickname").props("outlined maxlength=40")
@@ -406,7 +404,7 @@ def group_page(tid: str, base_url: str = "") -> None:
             decisions_box.refresh()
 
     def new_vote() -> None:
-        f = {"q": "", "opts": "", "days": 3}
+        f: dict[str, Any] = {"q": "", "opts": "", "days": 3}
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,440px)"):
             html("<h3>Start a vote</h3>")
             ui.input("Question").bind_value(f, "q").props("outlined maxlength=100")
@@ -437,7 +435,7 @@ def group_page(tid: str, base_url: str = "") -> None:
              if rows else "<p class='mut'>Decisions the group makes show up here, so nobody has to scroll the chat.</p>")
 
     def add_decision() -> None:
-        f = {"t": ""}
+        f: dict[str, Any] = {"t": ""}
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,420px)"):
             html("<h3>Note a decision</h3>")
             ui.input("What did you decide?").bind_value(f, "t").props("outlined maxlength=140")
@@ -556,7 +554,7 @@ def guide_page(tid: str) -> None:
                     with ui.element("div").classes("card"):
                         html(f"<h3>{e(ap.name if ap else code)}</h3>" + "".join(fact_html(f.text, f.trust, f.source) for f in d.transfers[code]))
         if b.trip.start_date:
-            months = {day_date(b, i).month for i in range(day_count(b))}
+            months = {dd.month for i in range(day_count(b)) if (dd := day_date(b, i))}
             zones = []
             for s in b.ordered_stops():
                 c = ref().city(b.trip.destination, s.city)

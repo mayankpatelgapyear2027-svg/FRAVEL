@@ -165,3 +165,35 @@ def test_jr_pass_excludes_hakone(maker):
 
 def test_jr_pass_not_for_vietnam(maker):
     assert jr_pass_check(maker(dest="Vietnam", stops=[{"city": "Hanoi", "nights": 2}])) is None
+
+
+def test_set_time_moves_item_and_keeps_length():
+    from fravel.core.plan import set_time
+    it = Item(trip_id="t", kind="activity", title="A", start="09:00", end="10:30")
+    set_time(it, "14:15", 45)
+    assert (it.start, it.end) == ("14:15", "15:00")
+
+
+def test_set_time_rejects_bad_input():
+    import pytest
+
+    from fravel.core.plan import set_time
+    it = Item(trip_id="t", kind="activity", title="A", start="09:00", end="10:30")
+    for start, mins in (("9", 60), ("25:00", 60), ("ab:cd", 60), ("10:00", 0), ("10:00", 800)):
+        with pytest.raises(ValueError):
+            set_time(it, start, mins)
+    assert it.start == "09:00"
+
+
+def test_set_time_clamps_to_end_of_day():
+    from fravel.core.plan import set_time
+    it = Item(trip_id="t", kind="activity", title="A")
+    set_time(it, "23:30", 120)
+    assert it.end == "23:59"
+
+
+def test_set_time_overlap_shows_in_pace_check(demo):
+    from fravel.core.plan import set_time
+    items = [i for i in demo.day_items(1) if i.kind == "activity"]
+    set_time(items[1], items[0].start, 60)
+    assert overlaps(demo.day_items(1))

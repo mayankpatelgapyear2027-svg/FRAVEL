@@ -19,7 +19,7 @@ PRIVATE_TRIP_FIELDS = {"share_token"}
 PRIVATE_TRAVELLER_FIELDS = {"device_id"}
 
 
-def _dump(obj: Any, drop: set[str] = frozenset()) -> dict[str, Any]:
+def _dump(obj: Any, drop: frozenset[str] | set[str] = frozenset()) -> dict[str, Any]:
     d = obj.model_dump(mode="json")
     return {k: v for k, v in d.items() if k not in drop}
 

@@ -67,9 +67,9 @@ def timeline(b: TripBundle) -> list[Task]:
     out.append(Task("pack", "Pack (see the packing list)", add_days(s, -2)))
     if t.is_group:
         out.append(Task("meet", "Agree a meeting point in case you get separated", add_days(s, -3), done=bool(t.meeting_point)))
-    st = _state(b)
+    state = _state(b)
     for task in out:
-        it = st.get(task.key)
+        it = state.get(task.key)
         if it:
             task.done = task.done or it.status == "done"
             task.owner_id = it.owner_id if it.owner_id is not None else task.owner_id

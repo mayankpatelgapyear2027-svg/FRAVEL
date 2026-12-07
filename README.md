@@ -28,10 +28,10 @@ Keep secrets in environment variables only. `.env.example` lists them, and no ke
 ## Tests
 
 ```bash
-pytest tests/unit -q                       # 141 tests, under a second
-pytest -m e2e -q                           # 6 flows × 2 widths (1280 and 390 px) in Chromium
+pytest tests/unit -q                       # 145 tests, under a second
+pytest -m e2e -q                           # 8 flows × 2 widths (1280 and 390 px) in Chromium
 python tools/shots.py http://localhost:8080 docs/screens   # screenshots of every screen plus an overflow check
-ruff check fravel tests tools
+ruff check fravel tests tools && mypy fravel
 ```
 
 For the e2e tests, run `playwright install chromium` once, or point `FRAVEL_CHROME` to an installed Chrome.
@@ -64,7 +64,7 @@ FRAVEL asks only for what the plan needs: a nickname and passport country per tr
 
 ## No Python on your computer?
 
-- **GitHub Codespaces (runs in your browser).** Put this folder in a GitHub repository, press **Code → Codespaces → Create codespace**, then in its terminal run `pip install -e . && python -m fravel.app`. Open the port it offers (8080).
+- **GitHub Codespaces (runs in your browser).** Put this folder in a GitHub repository and press **Code → Codespaces → Create codespace**. The included `.devcontainer` installs everything, starts the app and opens it in a new tab (allow pop-ups if nothing appears; the **Ports** tab has the link too).
 - **Hugging Face Spaces (a public link).** Create a Space with SDK **Docker**, upload every file in this folder, and add these lines at the very top of the Space's README.md:
   ```
   ---

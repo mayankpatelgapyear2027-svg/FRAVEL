@@ -38,26 +38,30 @@ def balances(b: TripBundle) -> dict[str, float]:
 
 def settle(bal: dict[str, float]) -> list[tuple[str, str, float]]:
     """Fewest transfers (greedy): list of (from, to, amount), amounts rounded to cents."""
-    debtors = sorted([[k, -v] for k, v in bal.items() if v < -0.005], key=lambda x: -x[1])
-    creditors = sorted([[k, v] for k, v in bal.items() if v > 0.005], key=lambda x: -x[1])
+    debtors: list[tuple[str, float]] = sorted(((k, -v) for k, v in bal.items() if v < -0.005), key=lambda x: -x[1])
+    creditors: list[tuple[str, float]] = sorted(((k, v) for k, v in bal.items() if v > 0.005), key=lambda x: -x[1])
+    owe = [v for _, v in debtors]
+    due = [v for _, v in creditors]
     out: list[tuple[str, str, float]] = []
     i = j = 0
     while i < len(debtors) and j < len(creditors):
-        amt = round(min(debtors[i][1], creditors[j][1]), 2)
+        amt = round(min(owe[i], due[j]), 2)
         if amt > 0:
             out.append((debtors[i][0], creditors[j][0], amt))
-        debtors[i][1] -= amt
-        creditors[j][1] -= amt
-        if debtors[i][1] <= 0.005:
+        owe[i] -= amt
+        due[j] -= amt
+        if owe[i] <= 0.005:
             i += 1
-        if creditors[j][1] <= 0.005:
+        if due[j] <= 0.005:
             j += 1
     return out
 
 
 def settle_text(b: TripBundle, moves: list[tuple[str, str, float]], fmt) -> str:
     """Plain text for the group chat."""
-    name = lambda tid: (b.traveller(tid).nickname if b.traveller(tid) else "?")  # noqa: E731
+    def name(tid: str) -> str:
+        t = b.traveller(tid)
+        return t.nickname if t else "?"
     if not moves:
         return "All settled: nobody owes anything."
     return "\n".join(f"{name(f)} → {name(t)}: {fmt(a)}" for f, t, a in moves)

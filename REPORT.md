@@ -4,9 +4,9 @@
 
 FRAVEL runs as a single Python app (`python -m fravel.app`), with these results:
 
-- **Unit tests:** 141 pass.
-- **End-to-end tests:** 12 pass (6 flows at 1280 and 390 px).
-- **Ruff:** clean.
+- **Unit tests:** 145 pass.
+- **End-to-end tests:** 16 pass (8 flows at 1280 and 390 px).
+- **Ruff and mypy:** clean.
 - **Screenshots:** every screen at both widths, with no console errors and no horizontal overflow (`tools/shots.py`).
 
 ## Definition of Done, item by item
@@ -38,6 +38,15 @@ FRAVEL runs as a single Python app (`python -m fravel.app`), with these results:
 4. Day switching and Plan B (rain plan plus the 110 emergency number).
 5. Logging a cost in yen shows a settle-up transfer.
 6. Share link: a second browser joins as "Lu" and gets "Only my to-dos".
+7. Booking screen: book a city with a reference; progress goes from 1 to 2 of 3.
+8. Change an item's time in place on the day plan.
+
+## Fixed in review
+
+- Stay prices on the Stays screen counted rooms twice.
+- Your own edits raised the "someone changed the trip" banner.
+- Removing a traveller silently deleted costs they paid; now it asks you to change those costs first.
+- A deleted trip opened by share link could crash the join page.
 
 ## Known limits
 

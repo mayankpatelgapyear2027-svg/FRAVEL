@@ -207,7 +207,7 @@ def plan_b(b: TripBundle, day_index: int) -> PlanB:
         so = next((k for k, s in enumerate(stops) if s.id == travel.stop_id), 0)
         if so > 0:
             opts = leg_options(b.trip.destination, stops[so - 1].city, stops[so].city)
-            chosen = int(travel.option_key) if (travel.option_key or "").isdigit() else recommended_index(opts)
+            chosen = int(travel.option_key) if travel.option_key and travel.option_key.isdigit() else recommended_index(opts)
             pb.cancelled = [(i, o) for i, o in sorted_options(opts, "time") if i != chosen]
             pb.cancelled_from = stops[so - 1].city
     d = ref().dest(b.trip.destination)
@@ -225,9 +225,12 @@ def swap_alternatives(b: TripBundle, item: Item, limit: int = 6) -> list[Activit
     if not city_ref:
         return []
     used = {i.title for i in b.items}
+    out: list[ActivityRef | FoodRef]
     if item.kind == "food":
-        return [f for f in city_ref.food if f.name not in used][:limit]
-    return [a for a in city_ref.activities if a.name not in used and (a.step_free or not b.trip.step_free)][:limit]
+        out = list[ActivityRef | FoodRef](f for f in city_ref.food if f.name not in used)[:limit]
+        return out
+    out = list[ActivityRef | FoodRef](a for a in city_ref.activities if a.name not in used and (a.step_free or not b.trip.step_free))[:limit]
+    return out
 
 
 def apply_swap(b: TripBundle, item: Item, alt: ActivityRef | FoodRef) -> None:
@@ -246,3 +249,18 @@ def apply_swap(b: TripBundle, item: Item, alt: ActivityRef | FoodRef) -> None:
 
 def days_total(b: TripBundle) -> int:
     return day_count(b)
+
+
+def set_time(item: Item, start: str, minutes: int) -> None:
+    """Move an item to a new start time and length (5 min to 12 h, inside the day). Raises ValueError on bad input."""
+    from fravel.core.dates import from_min, to_min
+
+    if not start or len(start) != 5 or start[2] != ":" or not (start[:2] + start[3:]).isdigit():
+        raise ValueError("Use a time like 09:30.")
+    s = to_min(start)
+    if not 0 <= s < 24 * 60:
+        raise ValueError("Use a time between 00:00 and 23:59.")
+    minutes = int(minutes)
+    if not 5 <= minutes <= 12 * 60:
+        raise ValueError("Pick a length between 5 minutes and 12 hours.")
+    item.start, item.end = from_min(s), from_min(min(s + minutes, 24 * 60 - 1))

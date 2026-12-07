@@ -2,16 +2,17 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 from nicegui import ui
 
 from fravel import config, db
 from fravel.ai import ideas
 from fravel.core import budget
-from fravel.core.dates import day_count, day_date, duration_text, end_date, fmt, nights, stop_start_index
+from fravel.core.dates import day_count, day_date, duration_text, end_date, fmt, stop_start_index
 from fravel.core.legs import apply_leg, chosen_index, hours_text, jr_pass_check, leg_options, sorted_options
 from fravel.core.phase import days_to_go, phase, today_view
-from fravel.core.plan import apply_swap, diet_fit, item_minutes, overlaps, pace_warnings, plan_b, swap_alternatives
+from fravel.core.plan import apply_swap, diet_fit, item_minutes, overlaps, pace_warnings, plan_b, set_time, swap_alternatives
 from fravel.core.tasks import next_task, readiness, set_done
 from fravel.data_loader import ref
 from fravel.models import Item
@@ -55,7 +56,7 @@ def home(tid: str) -> None:
             with ui.element("div").classes("in"):
                 html(f'<span class="kicker">{e(tr("phase." + ph))}</span><h1 id="trip-title">{e(b.trip.name)}</h1>'
                      f'<p>{e(fmt(b.trip.start_date, state.loc()))} – {e(fmt(end_date(b), state.loc()))} · {e(cities)}</p>')
-                cd = []
+                cd: list[tuple[object, str]] = []
                 if ph in ("shaping", "booking", "ready"):
                     cd.append((d2g, tr("t.togo")))
                 cd += [(day_count(b), tr("t.days")), (f"{r.pct}%", tr("t.ready"))]
@@ -208,7 +209,7 @@ def plan_page(tid: str, day: int = 0) -> None:
         body.refresh()
 
     def add_dialog() -> None:
-        f = {"title": "", "start": "15:00", "minutes": 90}
+        f: dict[str, Any] = {"title": "", "start": "15:00", "minutes": 90}
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,420px)"):
             html("<h3>Add to this day</h3>")
             ui.input("What").bind_value(f, "title").props("outlined maxlength=80 autofocus")
@@ -228,6 +229,28 @@ def plan_page(tid: str, day: int = 0) -> None:
                 body.refresh()
             with ui.element("div").classes("row"):
                 btn("Add", ok, "ink")
+                btn("Cancel", dlg.close, "link")
+        dlg.open()
+
+    def time_dialog(it: Item) -> None:
+        f: dict[str, Any] = {"start": it.start or "10:00", "minutes": item_minutes(it) or 60}
+        with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,380px)"):
+            html(f"<h3>Change the time</h3><p class='mut fs-s'>{e(it.title)}</p>")
+            ui.input("Start").bind_value(f, "start").props("outlined type=time id=edit-start")
+            ui.number("Minutes", min=5, max=720, step=15).bind_value(f, "minutes").props("outlined id=edit-minutes")
+            msg = html("")
+
+            def ok() -> None:
+                try:
+                    set_time(it, f["start"] or "", int(f["minutes"] or 0))
+                except ValueError as ex:
+                    msg.set_content(f"<p class='err' role='alert'>{e(ex)}</p>")
+                    return
+                save(b, f"Moved {it.title} to {it.start}")
+                dlg.close()
+                body.refresh()
+            with ui.element("div").classes("row"):
+                btn("Save time", ok, "ink").props("id=save-time")
                 btn("Cancel", dlg.close, "link")
         dlg.open()
 
@@ -296,6 +319,8 @@ def plan_page(tid: str, day: int = 0) -> None:
                                     html(f"<p class='fs-s'>{e(it.note)}</p>")
                                 html(f"<p class='fs-s'>{maps_link(it.place)}</p>")
                                 with ui.element("div").classes("row"):
+                                    if it.kind in ("activity", "food", "logistics"):
+                                        btn("Change time", lambda it=it: time_dialog(it), "ghost", "sm")
                                     if it.kind in ("activity", "food"):
                                         btn(state.tr("b.swap"), lambda it=it: swap_dialog(it), "ghost", "sm")
                                         btn("Remove", lambda it=it: remove(it), "link")
@@ -416,7 +441,9 @@ def route_page(tid: str) -> None:
         body()
 
 
-# ------------------------------------------------------------------ stays
+# ------------------------------------------------------------------ stays (the Booking screen)
+# Eye path (Activity 2): 1 where and when -> 2 the recommended option and its group price -> 3 "I booked it".
+# Supporting info (deadline, areas, other levels) sits in quieter boxes.
 
 def stays_page(tid: str) -> None:
     b = load(tid)
@@ -433,66 +460,87 @@ def stays_page(tid: str) -> None:
         body.refresh()
 
     def book(it: Item, city: str, n_nights: int) -> None:
-        f = {"price": round(budget.stay_cost(b, n_nights, budget.stay_level(b, it)) * budget.rooms(b)) or 0, "ref": it.reference or "", "name": it.note or ""}
+        f: dict[str, Any] = {"price": it.price or round(budget.stay_cost(b, n_nights, budget.stay_level(b, it))), "ref": it.reference or "", "name": it.note or ""}
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,440px)"):
-            html(f"<h3>Booked in {e(city)}?</h3><p class='mut fs-s'>Type what the booking says. We never ask for card details.</p>")
+            html(f"<h3>Booked in {e(city)}?</h3><p class='mut fs-s'>Type what the booking says, so the group sees it's done. We never ask for card details.</p>")
             ui.input("Where you're staying (optional)").bind_value(f, "name").props("outlined maxlength=80")
             ui.number("Total price for the group (€)", min=0, step=10).bind_value(f, "price").props("outlined")
             ui.input("Booking reference (optional)").bind_value(f, "ref").props("outlined maxlength=40")
 
             def ok() -> None:
-                it.status, it.price, it.currency = "booked", float(f["price"] or 0), "EUR"
+                if not f["price"] or float(f["price"]) <= 0:
+                    ui.notify("Add the total price.", type="warning")
+                    return
+                it.status, it.price, it.currency = "booked", float(f["price"]), "EUR"
                 it.reference, it.note = (f["ref"] or "").strip() or None, (f["name"] or "").strip() or None
                 it.trust = "PENDING"
-                from fravel.core.tasks import set_done as sd
-                sd(b, f"stay-{it.stop_id}", True)
+                set_done(b, f"stay-{it.stop_id}", True)
                 save(b, f"Booked the stay in {city}")
                 db.log_event("stay_booked", tid)
                 dlg.close()
                 body.refresh()
             with ui.element("div").classes("row"):
-                btn("Save booking", ok, "ink")
+                btn("Save booking", ok, "pri").props("id=save-booking")
                 btn("Cancel", dlg.close, "link")
         dlg.open()
 
     def unbook(it: Item) -> None:
         it.status, it.price, it.reference, it.trust = "to_book", None, None, "ESTIMATED"
+        set_done(b, f"stay-{it.stop_id}", False)
         save(b, "Marked a stay not booked")
         body.refresh()
 
     @ui.refreshable
     def body() -> None:
+        done, total = budget.stays_booked(b)
+        html(f"<div class='stack' style='gap:6px'><span class='fs-s mut' id='stays-progress'>{done} of {total} cities booked</span>")
+        from fravel.ui.components import progress as bar
+        bar(round(done / total * 100) if total else 0, "Cities booked")
         for so, s in enumerate(b.ordered_stops()):
             it = stay_item(s.id)
             c = ref().city(b.trip.destination, s.city)
-            with ui.element("div").classes("card sec"):
-                head = f"<h3>{e(s.city)} · {s.nights} nights</h3>"
+            start = day_date(b, stop_start_index(b, so))
+            end_ = day_date(b, stop_start_index(b, so) + s.nights)
+            with ui.element("section").classes("card sec").props(f'aria-label="Stay in {e(s.city)}"'):
+                # 1 · where and when
+                html(f"<h2>Book your stay in {e(s.city)}</h2><p class='mut'>{s.nights} nights · {e(fmt(start, state.loc()))} – {e(fmt(end_, state.loc()))} · "
+                     f"{b.people} {'people' if b.people > 1 else 'person'}, {budget.rooms(b)} room{'s' if budget.rooms(b) > 1 else ''}</p>")
                 if it.status == "booked":
-                    head += (f"<div class='pk'><span class='badge'>BOOKED</span><br><b>{e(it.note or 'Stay')}</b> · {money(it.price)}"
-                             + (f" · ref {e(it.reference)}" if it.reference else "") + f" {trust_chip('PENDING')}</div>")
-                html(head)
-                if it.status != "booked":
-                    lv = budget.stay_level(b, it)
-                    with ui.element("div").classes("grid3"):
-                        for k, (title, sub) in budget.STAY_OPTIONS.items():
-                            cost = budget.stay_cost(b, s.nights, k) * budget.rooms(b)
-                            el = ui.element("button").classes("opt").props(f'type=button aria-pressed={"true" if k == lv else "false"}')
-                            with el:
-                                html(f"<b>{e(title)}</b><span>{e(sub)}</span><span><b>{money(cost)}</b> for the group · {budget.rooms(b)} room{'s' if budget.rooms(b) > 1 else ''}</span>", tag="span").style("display:grid;gap:2px")
-                            el.on("click", lambda _=None, it=it, k=k: set_level(it, k))
-                    html(f"<p class='mut fs-s'>Prices are estimates for {s.nights} nights {trust_chip('ESTIMATED')} · book {e(fmt(_book_by(b, so), state.loc()))} at the latest for good choice.</p>")
-                if c and c.stay_areas:
-                    html("<p class='fs-s'><b>Where to stay:</b> " + " · ".join(f"{e(a.area)} <span class='mut'>({e(a.suits)})</span>" for a in c.stay_areas) + "</p>")
-                with ui.element("div").classes("row"):
-                    if it.status == "booked":
+                    html(f"<div class='pk'><span class='badge'>BOOKED</span><br><b>{e(it.note or 'Stay')}</b> · {money(it.price)} for the group"
+                         + (f" · ref {e(it.reference)}" if it.reference else "") + f" {trust_chip('PENDING')}</div>")
+                    with ui.element("div").classes("row"):
                         btn("Edit booking", lambda it=it, s=s: book(it, s.city, s.nights), "ghost", "sm")
                         btn("Not booked after all", lambda it=it: unbook(it), "link")
-                    else:
-                        btn("I booked it", lambda it=it, s=s: book(it, s.city, s.nights), "ink", "sm").props(f"id=book{so}")
+                    continue
+                # 2 · the options, the recommended one stands out
+                lv = budget.stay_level(b, it)
+                with ui.element("div").classes("grid3"):
+                    for o in budget.stay_options(b, s.id):
+                        badge = ""
+                        if o.recommended:
+                            badge = "<span class='chip V'>Recommended" + (" · fits your limit" if o.fits else "") + "</span>"
+                        elif o.fits is False:
+                            badge = "<span class='chip P'>Over your limit</span>"
+                        el = ui.element("button").classes("opt" + (" rec" if o.recommended else "")).props(
+                            f'type=button aria-pressed={"true" if o.level == lv else "false"} id=stay{so}-{o.level}')
+                        with el:
+                            html(f"{badge}<b>{e(o.title)}</b><span>{e(o.sub)}</span><span class='price'>{money(o.group_eur)} <small>for the group</small></span>",
+                                 tag="span").style("display:grid;gap:4px")
+                        el.on("click", lambda _=None, it=it, k=o.level: set_level(it, k))
+                # 4 · supporting information
+                by = _book_by(b, so)
+                if by:
+                    late = by < today()
+                    html(f"<div class='warnbox fs-s'>{'Book soon: good choice was until' if late else 'Book by'} <b>{e(fmt(by, state.loc()))}</b> for good choice.</div>")
+                if c and c.stay_areas:
+                    html("<div class='soft fs-s'><b>Where to stay</b><br>" + " · ".join(f"{e(a.area)} <span class='mut'>({e(a.suits)})</span>" for a in c.stay_areas) + "</div>")
+                html(f"<p class='mut fs-s'>Prices are estimates {trust_chip('ESTIMATED')}. Book on any site you like, then come back.</p>")
+                # 3 · the one primary action
+                btn("I booked it", lambda it=it, s=s: book(it, s.city, s.nights), "pri", "xl").props(f"id=book{so}")
 
     with main:
         watch(b)
-        html(f"<h1 style='font-size:32px'>Stays</h1><p class='mut'>{nights(b)} nights · we suggest what to look for, never a specific hotel we haven't checked.</p>")
+        html("<h1 style='font-size:32px'>Stays</h1><p class='mut'>We say what to look for, never a specific hotel we haven't checked.</p>")
         body()
 
 

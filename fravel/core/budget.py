@@ -184,3 +184,34 @@ def per_traveller(b: TripBundle) -> list[tuple[str, float, float]]:
         paid[e.paid_by] = paid.get(e.paid_by, 0.0) + to_eur(e.amount, e.currency, b)
     sh = shares(b)
     return [(t.nickname, round(paid.get(t.id, 0.0), 2), round(sh.get(t.id, 0.0), 2)) for t in b.travellers]
+
+
+@dataclass
+class StayOption:
+    level: str
+    title: str
+    sub: str
+    group_eur: float
+    recommended: bool
+    fits: bool | None  # None when no limit is set
+
+
+def stay_options(b: TripBundle, stop_id: str) -> list[StayOption]:
+    """The three stay levels for one city: group price, the recommended one (the trip's level) and whether each keeps the trip within the limit."""
+    stop = next(s for s in b.stops if s.id == stop_id)
+    it = next((i for i in b.items if i.kind == "stay" and i.stop_id == stop_id), None)
+    out = []
+    for lv, (title, sub) in STAY_OPTIONS.items():
+        fits = None
+        if b.trip.max_pp_eur and it is not None:
+            old = it.option_key
+            it.option_key = lv
+            fits = plan(b).pp <= b.trip.max_pp_eur
+            it.option_key = old
+        out.append(StayOption(lv, title, sub, round(stay_cost(b, stop.nights, lv), 2), lv == b.trip.budget_level, fits))
+    return out
+
+
+def stays_booked(b: TripBundle) -> tuple[int, int]:
+    stays = [i for i in b.items if i.kind == "stay"]
+    return sum(1 for i in stays if i.status == "booked"), len(stays)

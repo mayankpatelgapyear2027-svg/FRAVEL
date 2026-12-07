@@ -31,6 +31,7 @@ def who(b: TripBundle) -> str:
 
 def save(b: TripBundle, what: str | None = None) -> None:
     db.save(b, who(b), what)
+    mark_seen(b)  # our own change must not raise the "someone changed the trip" banner
 
 
 def watch(b: TripBundle) -> None:

@@ -29,4 +29,6 @@ Each entry gives the choice, why, and what it costs.
     - The output is parsed defensively and always added as **Estimate**, with "check before you go".
     - Visa, health and price facts never come from the model.
 15. **RTL works but has no third language yet.** The `dir` attribute follows the locale (ar, he, fa, ur) or a Settings switch, and the CSS uses logical properties. Shipping an Arabic table would mean machine-made translations, so none is included.
+17. **The Booking screen follows the Activity 2 worksheet.** The eye path is: where and when, then the recommended option (the trip's budget level, with a "fits your limit" badge), then one primary button, "I booked it". The deadline, areas and other levels sit in quieter boxes.
+18. **mypy runs with `func-returns-value` off.** UI callbacks use `lambda: (a(), b())` to run two steps; the tuple is thrown away on purpose.
 16. **Fonts.** Zen Kaku Gothic New and Noto Sans load from Google Fonts. If they are blocked, the system font stack is used and nothing breaks.

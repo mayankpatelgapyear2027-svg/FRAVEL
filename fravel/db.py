@@ -8,7 +8,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from typing import Any
 
-from sqlmodel import Session, SQLModel, create_engine, delete, select
+from sqlmodel import Session, SQLModel, col, create_engine, delete, select
 
 from fravel import config
 from fravel.models import Activity, Decision, Event, Expense, Item, Stop, Traveller, Trip, TripBundle, Vote, now
@@ -53,7 +53,7 @@ def save(b: TripBundle, who: str | None = None, what: str | None = None) -> None
     b.trip.updated_at = now()
     with session() as s:
         for m in CHILDREN[:-1]:
-            s.exec(delete(m).where(m.trip_id == b.trip.id))
+            s.exec(delete(m).where(col(m.trip_id) == b.trip.id))  # type: ignore[call-overload]
         s.merge(b.trip)
         for rows in (b.travellers, b.stops, b.items, b.expenses, b.votes, b.decisions):
             for r in rows:
@@ -67,8 +67,8 @@ def save(b: TripBundle, who: str | None = None, what: str | None = None) -> None
 def delete_trip(trip_id: str) -> None:
     with session() as s:
         for m in CHILDREN:
-            s.exec(delete(m).where(m.trip_id == trip_id))
-        s.exec(delete(Event).where(Event.trip_id == trip_id))
+            s.exec(delete(m).where(col(m.trip_id) == trip_id))  # type: ignore[call-overload]
+        s.exec(delete(Event).where(col(Event.trip_id) == trip_id))  # type: ignore[call-overload]
         t = s.get(Trip, trip_id)
         if t:
             s.delete(t)
@@ -84,7 +84,7 @@ def list_trips(ids: list[str]) -> list[Trip]:
     if not ids:
         return []
     with session() as s:
-        rows = list(s.exec(select(Trip).where(Trip.id.in_(ids))).all())
+        rows = list(s.exec(select(Trip).where(col(Trip.id).in_(ids))).all())
     return sorted(rows, key=lambda t: t.updated_at, reverse=True)
 
 
@@ -106,7 +106,7 @@ def rotate_token(b: TripBundle) -> str:
 
 def activity_feed(trip_id: str, limit: int = 30) -> list[Activity]:
     with session() as s:
-        return list(s.exec(select(Activity).where(Activity.trip_id == trip_id).order_by(Activity.at.desc()).limit(limit)).all())
+        return list(s.exec(select(Activity).where(Activity.trip_id == trip_id).order_by(col(Activity.at).desc()).limit(limit)).all())
 
 
 def updated_at(trip_id: str) -> datetime | None:
