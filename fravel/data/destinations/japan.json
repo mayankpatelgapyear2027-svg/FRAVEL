@@ -1,0 +1,1499 @@
+{
+ "name": "Japan",
+ "currency": "JPY",
+ "flight_pp_eur": 950,
+ "passport": {
+  "months_after_arrival": 0,
+  "blank_pages": 1,
+  "text": "valid for the whole stay, with 1 blank page; no extra validity is required",
+  "source": "jp_pass"
+ },
+ "power": {
+  "text": "100 V. Plugs are type A (two flat pins); some sockets take type B. 50 Hz in eastern Japan including Tokyo, 60 Hz in the west including Kyoto and Osaka.",
+  "trust": "VERIFIED",
+  "source": "jp_power"
+ },
+ "money": [
+  {
+   "text": "Tipping is not practised. IC cards such as Suica and PASMO pay for transport and work in many shops, including big convenience stores.",
+   "trust": "VERIFIED",
+   "source": "jp_money"
+  },
+  {
+   "text": "Carry some cash, especially outside big cities: some buses, taxis and ticket machines don’t take cards.",
+   "trust": "VERIFIED",
+   "source": "jp_cash"
+  }
+ ],
+ "sos": {
+  "lines": [
+   [
+    "Police",
+    "110"
+   ],
+   [
+    "Fire and ambulance",
+    "119"
+   ],
+   [
+    "Japan Visitor Hotline (English, 24 h)",
+    "050-3816-2787"
+   ]
+  ],
+  "note": "The visitor hotline also helps in Chinese and Korean.",
+  "source": "jp_sos"
+ },
+ "health": {
+  "text": "No vaccinations are required for Japan; check routine vaccines and medicines rules before you go.",
+  "facts": [
+   {
+    "text": "Up to a 1-month supply of prescription medicine needs no paperwork. For more, get a Yunyu Kakunin-sho import certificate before you leave.",
+    "trust": "VERIFIED",
+    "source": "jp_med"
+   },
+   {
+    "text": "Medicines with pseudoephedrine (some cold and allergy remedies) or codeine are prohibited.",
+    "trust": "VERIFIED",
+    "source": "jp_medqa"
+   },
+   {
+    "text": "Apply for the import certificate at least 2 weeks before you travel.",
+    "trust": "VERIFIED",
+    "source": "jp_medtime"
+   }
+  ]
+ },
+ "climate": {
+  "east": [
+   {
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "text": "cold and dry, 0–10 °C"
+   },
+   {
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "text": "spring, 10–20 °C; cherry blossom around late March"
+   },
+   {
+    "months": [
+     6,
+     7,
+     8
+    ],
+    "text": "rainy June, then hot and humid"
+   },
+   {
+    "months": [
+     9
+    ],
+    "text": "hot, with typhoon risk"
+   },
+   {
+    "months": [
+     10,
+     11
+    ],
+    "text": "autumn, 12–22 °C; autumn colours in November"
+   }
+  ],
+  "west": [
+   {
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "text": "cold, 0–10 °C"
+   },
+   {
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "text": "spring, 10–20 °C; cherry blossom around late March"
+   },
+   {
+    "months": [
+     6,
+     7,
+     8
+    ],
+    "text": "rainy June, then hot and humid"
+   },
+   {
+    "months": [
+     9
+    ],
+    "text": "hot, with typhoon risk"
+   },
+   {
+    "months": [
+     10,
+     11
+    ],
+    "text": "autumn, 12–22 °C; autumn colours in November"
+   }
+  ],
+  "north": [
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "text": "snow and below freezing"
+   },
+   {
+    "months": [
+     4,
+     5,
+     6
+    ],
+    "text": "cool spring, 5–18 °C"
+   },
+   {
+    "months": [
+     7,
+     8
+    ],
+    "text": "mild summer"
+   },
+   {
+    "months": [
+     9,
+     10
+    ],
+    "text": "crisp autumn, 8–20 °C"
+   }
+  ]
+ },
+ "cities": {
+  "Tokyo": {
+   "zone": "east",
+   "airport": "HND",
+   "coords": [
+    35.68,
+    139.69
+   ],
+   "activities": [
+    {
+     "name": "Senso-ji in Asakusa",
+     "tags": "ck",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Shibuya Crossing and Shibuya Sky",
+     "tags": "x",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Meiji Jingu shrine",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Tsukiji Outer Market breakfast",
+     "tags": "f",
+     "cost_eur": 20,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "teamLab digital art museum",
+     "tags": "k",
+     "cost_eur": 25,
+     "note": "book ahead",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Omoide Yokocho alleys",
+     "tags": "xf",
+     "cost_eur": 25,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Akihabara",
+     "tags": "s",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ueno Park and museums",
+     "tags": "ck",
+     "cost_eur": 6,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ghibli Museum",
+     "tags": "k",
+     "cost_eur": 7,
+     "note": "tickets sell out; book early",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Ramen",
+     "flags": "kwa",
+     "note": "Broth is usually pork or fish; vegan ramen shops exist"
+    },
+    {
+     "name": "Sushi at Tsukiji Outer Market",
+     "flags": "s",
+     "note": ""
+    },
+    {
+     "name": "Tempura",
+     "flags": "swa",
+     "note": "Vegetable tempura is common; batter is wheat"
+    },
+    {
+     "name": "Department-store food halls (depachika)",
+     "flags": "v",
+     "note": "Something for every diet, good for picnics"
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Shinjuku",
+     "suits": "Transport hub, late nights, lots of choice"
+    },
+    {
+     "area": "Asakusa",
+     "suits": "Traditional, calmer, often cheaper"
+    },
+    {
+     "area": "Tokyo Station or Ginza",
+     "suits": "Easiest on Shinkansen days"
+    }
+   ],
+   "look_forward": "Sunset from Shibuya Sky"
+  },
+  "Hakone": {
+   "zone": "east",
+   "airport": "HND",
+   "coords": [
+    35.23,
+    139.1
+   ],
+   "activities": [
+    {
+     "name": "Open-Air Museum",
+     "tags": "ck",
+     "cost_eur": 12,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Lake Ashi boat",
+     "tags": "nk",
+     "cost_eur": 8,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Onsen bath",
+     "tags": "w",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Owakudani ropeway",
+     "tags": "n",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hakone Shrine",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Pola Museum of Art",
+     "tags": "c",
+     "cost_eur": 12,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Black eggs at Owakudani",
+     "flags": "v",
+     "note": "Eggs boiled in hot springs"
+    },
+    {
+     "name": "Soba noodles",
+     "flags": "wa",
+     "note": "Often mixed with wheat flour"
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "A ryokan with its own onsen",
+     "suits": "The point of staying in Hakone"
+    }
+   ],
+   "look_forward": "An onsen with a mountain view"
+  },
+  "Kyoto": {
+   "zone": "west",
+   "airport": "KIX",
+   "coords": [
+    35.01,
+    135.77
+   ],
+   "activities": [
+    {
+     "name": "Fushimi Inari at sunrise",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Kiyomizu-dera",
+     "tags": "c",
+     "cost_eur": 3,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Arashiyama bamboo grove and Tenryu-ji",
+     "tags": "nc",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Kinkaku-ji",
+     "tags": "c",
+     "cost_eur": 3,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Gion at dusk",
+     "tags": "x",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Nishiki Market",
+     "tags": "f",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Tea ceremony",
+     "tags": "c",
+     "cost_eur": 25,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Philosopher’s Path",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Shojin ryori (temple meal)",
+     "flags": "v",
+     "note": "Buddhist cooking, fully plant-based"
+    },
+    {
+     "name": "Yudofu (simmered tofu)",
+     "flags": "a",
+     "note": "Ask whether the broth uses fish stock"
+    },
+    {
+     "name": "Nishiki Market snacks",
+     "flags": "s",
+     "note": ""
+    },
+    {
+     "name": "Matcha sweets",
+     "flags": "v",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Kyoto Station area",
+     "suits": "Easy arrivals and Shinkansen"
+    },
+    {
+     "area": "Shijo–Kawaramachi",
+     "suits": "Central, restaurants on foot"
+    },
+    {
+     "area": "Gion and Higashiyama",
+     "suits": "Atmospheric, pricier"
+    }
+   ],
+   "look_forward": "A temple meal (shojin ryori)"
+  },
+  "Nara": {
+   "zone": "west",
+   "airport": "KIX",
+   "coords": [
+    34.69,
+    135.8
+   ],
+   "activities": [
+    {
+     "name": "Todai-ji and the deer park",
+     "tags": "ck",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Kasuga Taisha shrine",
+     "tags": "c",
+     "cost_eur": 4,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Naramachi old streets",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Nara National Museum",
+     "tags": "c",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Isuien garden",
+     "tags": "n",
+     "cost_eur": 8,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Mochi pounding at Nakatanidou",
+     "tags": "f",
+     "cost_eur": 1,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Kakinoha-zushi (leaf-wrapped sushi)",
+     "flags": "s",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Near Kintetsu-Nara station",
+     "suits": "Walk to the park; many visit as a day trip"
+    }
+   ],
+   "look_forward": "Bowing deer in the park"
+  },
+  "Osaka": {
+   "zone": "west",
+   "airport": "KIX",
+   "coords": [
+    34.69,
+    135.5
+   ],
+   "activities": [
+    {
+     "name": "Dotonbori street food",
+     "tags": "fx",
+     "cost_eur": 20,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Osaka Castle",
+     "tags": "ck",
+     "cost_eur": 4,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Kuromon Market",
+     "tags": "f",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Universal Studios Japan",
+     "tags": "ka",
+     "cost_eur": 60,
+     "note": "buy tickets ahead",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Shinsekai",
+     "tags": "fx",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Umeda Sky Building",
+     "tags": "x",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Takoyaki",
+     "flags": "sw",
+     "note": "Octopus balls in wheat batter"
+    },
+    {
+     "name": "Okonomiyaki",
+     "flags": "kwa",
+     "note": "Often pork; ask for a vegetable one"
+    },
+    {
+     "name": "Kushikatsu",
+     "flags": "kwa",
+     "note": "Fried skewers; some are vegetables"
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Namba",
+     "suits": "Food and nightlife"
+    },
+    {
+     "area": "Umeda",
+     "suits": "Transport hub, quieter at night"
+    }
+   ],
+   "look_forward": "Takoyaki in Dotonbori"
+  },
+  "Hiroshima": {
+   "zone": "west",
+   "airport": "HIJ",
+   "coords": [
+    34.39,
+    132.46
+   ],
+   "activities": [
+    {
+     "name": "Peace Memorial Park and Museum",
+     "tags": "c",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Miyajima and Itsukushima Shrine",
+     "tags": "cn",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Okonomiyaki dinner",
+     "tags": "f",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hiroshima Castle",
+     "tags": "c",
+     "cost_eur": 3,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Shukkeien garden",
+     "tags": "n",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hiroshima Museum of Art",
+     "tags": "c",
+     "cost_eur": 8,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Hiroshima okonomiyaki",
+     "flags": "kwa",
+     "note": "Layered with noodles; often pork"
+    },
+    {
+     "name": "Grilled oysters on Miyajima",
+     "flags": "s",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Near the station",
+     "suits": "Shinkansen and Miyajima trains"
+    },
+    {
+     "area": "Near Peace Park",
+     "suits": "Walk to the main sights"
+    }
+   ],
+   "look_forward": "The floating torii at Miyajima"
+  },
+  "Kanazawa": {
+   "zone": "west",
+   "airport": "KMQ",
+   "coords": [
+    36.56,
+    136.66
+   ],
+   "activities": [
+    {
+     "name": "Kenroku-en garden",
+     "tags": "n",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Omicho Market",
+     "tags": "f",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Higashi Chaya district",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "21st Century Museum",
+     "tags": "ck",
+     "cost_eur": 3,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Nagamachi samurai district",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "D.T. Suzuki Museum",
+     "tags": "c",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Seafood bowls at Omicho Market",
+     "flags": "s",
+     "note": ""
+    },
+    {
+     "name": "Gold-leaf soft-serve",
+     "flags": "v",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Near the station",
+     "suits": "Shinkansen and buses"
+    },
+    {
+     "area": "Korinbo",
+     "suits": "Central, near the garden"
+    }
+   ],
+   "look_forward": "Gold-leaf soft-serve"
+  },
+  "Sapporo": {
+   "zone": "north",
+   "airport": "CTS",
+   "coords": [
+    43.06,
+    141.35
+   ],
+   "activities": [
+    {
+     "name": "Odori Park",
+     "tags": "nk",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ramen alley",
+     "tags": "f",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Otaru day trip",
+     "tags": "cs",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Jozankei onsen",
+     "tags": "w",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Sapporo Beer Museum",
+     "tags": "f",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Shiroi Koibito Park",
+     "tags": "s",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Miso ramen",
+     "flags": "kw",
+     "note": ""
+    },
+    {
+     "name": "Soup curry",
+     "flags": "v",
+     "note": "Vegetable versions are common"
+    },
+    {
+     "name": "Jingisukan (grilled lamb)",
+     "flags": "",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Susukino",
+     "suits": "Food and nightlife"
+    },
+    {
+     "area": "Odori",
+     "suits": "Central and walkable"
+    }
+   ],
+   "look_forward": "Miso ramen on a cold night"
+  }
+ },
+ "airports": {
+  "HND": {
+   "name": "Haneda",
+   "lat": 35.55,
+   "lng": 139.78
+  },
+  "NRT": {
+   "name": "Narita",
+   "lat": 35.77,
+   "lng": 140.39
+  },
+  "KIX": {
+   "name": "Kansai",
+   "lat": 34.43,
+   "lng": 135.23
+  },
+  "HIJ": {
+   "name": "Hiroshima",
+   "lat": 34.44,
+   "lng": 132.92
+  },
+  "CTS": {
+   "name": "New Chitose",
+   "lat": 42.78,
+   "lng": 141.69
+  },
+  "KMQ": {
+   "name": "Komatsu",
+   "lat": 36.39,
+   "lng": 136.41
+  }
+ },
+ "legs": {
+  "Tokyo|Kyoto": [
+   {
+    "name": "Shinkansen (Nozomi)",
+    "mode": "train",
+    "hours": 2.25,
+    "changes": 0,
+    "eur": 85,
+    "comfort": 5,
+    "recommended": true,
+    "note": "Every 10 minutes from Tokyo or Shinagawa; reserve seats for luggage space.",
+    "step_free": true
+   },
+   {
+    "name": "Night highway bus",
+    "mode": "bus",
+    "hours": 8,
+    "changes": 0,
+    "eur": 30,
+    "comfort": 2,
+    "recommended": false,
+    "note": "Cheapest; you save a night in a hotel but sleep sitting up.",
+    "step_free": false
+   },
+   {
+    "name": "Flight HND → Itami, then train",
+    "mode": "plane",
+    "hours": 3.5,
+    "changes": 1,
+    "eur": 90,
+    "comfort": 3,
+    "recommended": false,
+    "note": "Door to door it is slower than the Shinkansen.",
+    "step_free": true
+   }
+  ],
+  "Tokyo|Osaka": [
+   {
+    "name": "Shinkansen (Nozomi)",
+    "mode": "train",
+    "hours": 2.5,
+    "changes": 0,
+    "eur": 90,
+    "comfort": 5,
+    "recommended": true,
+    "note": "To Shin-Osaka, then 5 minutes to Umeda.",
+    "step_free": true
+   },
+   {
+    "name": "Night highway bus",
+    "mode": "bus",
+    "hours": 8.5,
+    "changes": 0,
+    "eur": 32,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   },
+   {
+    "name": "Flight HND → Itami",
+    "mode": "plane",
+    "hours": 3.25,
+    "changes": 0,
+    "eur": 85,
+    "comfort": 3,
+    "recommended": false,
+    "note": "Including airport time.",
+    "step_free": true
+   }
+  ],
+  "Tokyo|Hakone": [
+   {
+    "name": "Odakyu Romancecar from Shinjuku",
+    "mode": "train",
+    "hours": 1.5,
+    "changes": 0,
+    "eur": 17,
+    "comfort": 4,
+    "recommended": true,
+    "note": "Direct to Hakone-Yumoto; reserved seats.",
+    "step_free": true
+   },
+   {
+    "name": "Shinkansen to Odawara, then local train",
+    "mode": "train",
+    "hours": 1.25,
+    "changes": 1,
+    "eur": 25,
+    "comfort": 4,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Highway bus from Shinjuku",
+    "mode": "bus",
+    "hours": 2.25,
+    "changes": 0,
+    "eur": 15,
+    "comfort": 3,
+    "recommended": false,
+    "note": "Stops at the lake side of Hakone.",
+    "step_free": false
+   }
+  ],
+  "Hakone|Kyoto": [
+   {
+    "name": "Bus to Odawara, then Shinkansen",
+    "mode": "train",
+    "hours": 3,
+    "changes": 1,
+    "eur": 75,
+    "comfort": 4,
+    "recommended": true,
+    "note": "Send big luggage ahead from Tokyo.",
+    "step_free": true
+   },
+   {
+    "name": "Romancecar to Shinjuku, then Shinkansen",
+    "mode": "train",
+    "hours": 4,
+    "changes": 2,
+    "eur": 95,
+    "comfort": 4,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Kyoto|Osaka": [
+   {
+    "name": "JR Special Rapid",
+    "mode": "train",
+    "hours": 0.5,
+    "changes": 0,
+    "eur": 4,
+    "comfort": 4,
+    "recommended": true,
+    "note": "Kyoto Station to Osaka (Umeda).",
+    "step_free": true
+   },
+   {
+    "name": "Hankyu line",
+    "mode": "train",
+    "hours": 0.75,
+    "changes": 0,
+    "eur": 3,
+    "comfort": 4,
+    "recommended": false,
+    "note": "From central Kyoto (Kawaramachi).",
+    "step_free": true
+   },
+   {
+    "name": "Keihan line",
+    "mode": "train",
+    "hours": 0.85,
+    "changes": 0,
+    "eur": 3,
+    "comfort": 4,
+    "recommended": false,
+    "note": "Good from Gion.",
+    "step_free": true
+   }
+  ],
+  "Kyoto|Nara": [
+   {
+    "name": "Kintetsu Limited Express",
+    "mode": "train",
+    "hours": 0.6,
+    "changes": 0,
+    "eur": 8,
+    "comfort": 4,
+    "recommended": true,
+    "note": "To Kintetsu-Nara, closest to the park.",
+    "step_free": true
+   },
+   {
+    "name": "JR Nara line",
+    "mode": "train",
+    "hours": 0.75,
+    "changes": 0,
+    "eur": 5,
+    "comfort": 3,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Osaka|Nara": [
+   {
+    "name": "Kintetsu line from Namba",
+    "mode": "train",
+    "hours": 0.6,
+    "changes": 0,
+    "eur": 5,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "JR Yamatoji Rapid",
+    "mode": "train",
+    "hours": 0.85,
+    "changes": 0,
+    "eur": 6,
+    "comfort": 3,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Kyoto|Hiroshima": [
+   {
+    "name": "Shinkansen",
+    "mode": "train",
+    "hours": 1.75,
+    "changes": 0,
+    "eur": 80,
+    "comfort": 5,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Highway bus",
+    "mode": "bus",
+    "hours": 6,
+    "changes": 0,
+    "eur": 35,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Osaka|Hiroshima": [
+   {
+    "name": "Shinkansen from Shin-Osaka",
+    "mode": "train",
+    "hours": 1.5,
+    "changes": 0,
+    "eur": 70,
+    "comfort": 5,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Highway bus",
+    "mode": "bus",
+    "hours": 5,
+    "changes": 0,
+    "eur": 30,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Tokyo|Kanazawa": [
+   {
+    "name": "Hokuriku Shinkansen",
+    "mode": "train",
+    "hours": 2.75,
+    "changes": 0,
+    "eur": 95,
+    "comfort": 5,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Night bus",
+    "mode": "bus",
+    "hours": 8,
+    "changes": 0,
+    "eur": 40,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Kanazawa|Kyoto": [
+   {
+    "name": "Thunderbird and Shinkansen (change at Tsuruga)",
+    "mode": "train",
+    "hours": 2.25,
+    "changes": 1,
+    "eur": 50,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Highway bus",
+    "mode": "bus",
+    "hours": 4.5,
+    "changes": 0,
+    "eur": 30,
+    "comfort": 3,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Tokyo|Sapporo": [
+   {
+    "name": "Flight HND → New Chitose",
+    "mode": "plane",
+    "hours": 3.5,
+    "changes": 1,
+    "eur": 80,
+    "comfort": 4,
+    "recommended": true,
+    "note": "Including the train to the airport and into Sapporo.",
+    "step_free": true
+   },
+   {
+    "name": "Shinkansen and limited express",
+    "mode": "train",
+    "hours": 8,
+    "changes": 2,
+    "eur": 190,
+    "comfort": 4,
+    "recommended": false,
+    "note": "Scenic but long.",
+    "step_free": true
+   }
+  ]
+ },
+ "transfers": {
+  "HND": [
+   {
+    "text": "Haneda to central Tokyo: Keikyu line or Tokyo Monorail, about 20–30 minutes. An IC card works on both.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "KIX": [
+   {
+    "text": "Kansai Airport to Kyoto: JR Haruka express, about 75 minutes. To Namba (Osaka): Nankai Rapi:t, about 40 minutes.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "HIJ": [
+   {
+    "text": "Hiroshima airport to the station: airport limousine bus, about 45 minutes.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "CTS": [
+   {
+    "text": "New Chitose to Sapporo: JR Rapid Airport train, about 40 minutes.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ]
+ },
+ "guide": {
+  "arrive": [
+   {
+    "text": "Before you fly, fill in Visit Japan Web (the official, free website) to get a QR code for immigration and customs. There is no official app; ignore look-alikes.",
+    "trust": "VERIFIED",
+    "source": "vjw"
+   },
+   {
+    "text": "At Haneda, Narita and Kansai, kiosks scan your QR code and passport together.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Get an IC card (Suica or PASMO) or add one to your phone: it pays for trains, buses and many shops.",
+    "trust": "VERIFIED",
+    "source": "jp_money"
+   },
+   {
+    "text": "Take some cash out at a convenience-store ATM; most accept foreign cards.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Keep your passport on you for tax-free shopping; Visit Japan Web also handles the tax-free step.",
+    "trust": "VERIFIED",
+    "source": "vjw"
+   }
+  ],
+  "around": [
+   {
+    "text": "Trains are the backbone: Shinkansen between cities, metro and JR lines inside them.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Big luggage: send it ahead to your next hotel with a luggage-forwarding service (takkyubin) from your hotel desk or a convenience store.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Google Maps gives accurate train times, platforms and fares.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "money": [
+   {
+    "text": "Most places take cards, but carry some cash for small restaurants, shrines and rural buses.",
+    "trust": "VERIFIED",
+    "source": "jp_cash"
+   },
+   {
+    "text": "Tipping is not practised.",
+    "trust": "VERIFIED",
+    "source": "jp_money"
+   }
+  ],
+  "connect": [
+   {
+    "text": "An eSIM is the simplest; pocket Wi-Fi routers can be rented at airports for groups.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "manners": [
+   {
+    "text": "Take shoes off where there is a step up at the entrance or slippers are laid out.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Keep quiet on trains and don’t take phone calls on board.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Bins are rare: carry your rubbish back to your hotel.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "At an onsen, wash before getting in. Some refuse visible tattoos; check first.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "safety": [
+   {
+    "text": "Crime is low. The bigger risks are earthquakes and typhoons: install the Japan Tourism Agency’s “Safety tips” app for alerts in English.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ]
+ },
+ "diet_notes": {
+  "vegetarian": "Dashi (fish stock) is in most soups and sauces, including miso soup. Look for shojin ryori, Buddhist temple food, which is fully plant-based.",
+  "halal": "Pork, mirin and sake (alcohol) are common in sauces. Look for halal-certified restaurants, which most big cities list for Muslim visitors.",
+  "nuts": "Peanuts and sesame appear in sauces and dressings. Show the card before you order.",
+  "gluten": "Soy sauce contains wheat and is in most sauces. Ask for tamari or bring gluten-free soy sauce; soba is often mixed with wheat flour."
+ },
+ "phrases": {
+  "language": "Japanese",
+  "rows": [
+   [
+    "Hello",
+    "こんにちは (konnichiwa)"
+   ],
+   [
+    "Thank you",
+    "ありがとうございます (arigatō gozaimasu)"
+   ],
+   [
+    "How much is it?",
+    "いくらですか (ikura desu ka)"
+   ],
+   [
+    "Where is …?",
+    "…はどこですか (… wa doko desu ka)"
+   ],
+   [
+    "Please help me!",
+    "助けてください (tasukete kudasai)"
+   ],
+   [
+    "I don’t understand",
+    "わかりません (wakarimasen)"
+   ]
+  ],
+  "diet": {
+   "vegetarian": "私はベジタリアンです。肉と魚は食べられません。",
+   "halal": "ハラールの食事のみ食べます。豚肉とアルコールは食べられません。",
+   "nuts": "ナッツアレルギーがあります。",
+   "gluten": "小麦（グルテン）が食べられません。"
+  }
+ },
+ "costs": {
+  "save": {
+   "room": 75,
+   "food": 30,
+   "local": 12,
+   "act": 12
+  },
+  "balanced": {
+   "room": 150,
+   "food": 55,
+   "local": 20,
+   "act": 30
+  },
+  "comfort": {
+   "room": 380,
+   "food": 110,
+   "local": 40,
+   "act": 70
+  }
+ }
+}

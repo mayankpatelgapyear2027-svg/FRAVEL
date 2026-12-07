@@ -1,0 +1,75 @@
+# FRAVEL
+
+A trip plan you can trust, alone or together. One place for the route, the day plan, visas and passports, stays, money and the group, with every fact labelled **Verified** (with a source and a check date), **Estimate**, **Pending** or **Check**.
+
+Written in Python only: [NiceGUI](https://nicegui.io) for the interface, SQLModel and SQLite for storage. There is no hand-written JavaScript and no separate front end.
+
+## Run it
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+cp .env.example .env                                     # optional; the app works without changes
+python -m fravel.app                                     # or: fravel
+```
+
+Open http://localhost:8080 and press **Open an example trip** to look around, or **Plan a trip** to start the 5-step wizard.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | empty | Turns on **Ideas (AI)** on the day plan. Without it, that button is hidden and nothing else changes. |
+| `FRAVEL_MODEL` | `claude-sonnet-5-5` | The model used for ideas. |
+| `FRAVEL_DB` | `./fravel.db` | Path to the SQLite file. |
+| `FRAVEL_PORT` | `8080` | The port. |
+| `FRAVEL_STORAGE_SECRET` | dev value | Signs the browser storage cookie. **Set your own in production.** |
+
+Keep secrets in environment variables only. `.env.example` lists them, and no key is in the code.
+
+## Tests
+
+```bash
+pytest tests/unit -q                       # 141 tests, under a second
+pytest -m e2e -q                           # 6 flows × 2 widths (1280 and 390 px) in Chromium
+python tools/shots.py http://localhost:8080 docs/screens   # screenshots of every screen plus an overflow check
+ruff check fravel tests tools
+```
+
+For the e2e tests, run `playwright install chromium` once, or point `FRAVEL_CHROME` to an installed Chrome.
+
+## What's where
+
+```
+fravel/
+  app.py            routes and entry point
+  config.py         environment variables
+  models.py         SQLModel tables + TripBundle
+  db.py             save/load whole trips, share tokens, activity feed, metrics events
+  data_loader.py    validated reference data (a VERIFIED fact without a known source fails to load)
+  data/             sources, FX rates, Japan + Vietnam guides (cities, legs, rules, phrases)
+  core/             pure logic, no UI: entry rules, dates, plan builder, legs + JR Pass, budget,
+                    settle-up, to-do timeline, phases + Today, validation, export (JSON/ICS/HTML/PDF), trust
+  ai/               optional Anthropic client + "Ideas" dialog
+  i18n/             en + es strings, RTL flag
+  ui/               theme tokens, icons, illustration, components, pages
+tests/unit, tests/e2e
+tools/              build_seed.py (rebuilds data/), shots.py (screenshots)
+docs/screens/       screenshots at 1280 and 390 px
+```
+
+See **REPORT.md** for what was built against the spec, **DECISIONS.md** for the choices made, **PLAN.md** for the milestones and **TODO.md** for what's left.
+
+## Privacy in one paragraph
+
+FRAVEL asks only for what the plan needs: a nickname and passport country per traveller, an optional passport expiry date, and optional food needs and step-free preference. It never asks for real names, birth dates, email addresses, phone numbers, home addresses or passport numbers. Trip files and calendar exports never include share links. The AI receives only the city and the travel style. You can delete one trip, or everything, from inside the app.
+
+## No Python on your computer?
+
+- **GitHub Codespaces (runs in your browser).** Put this folder in a GitHub repository, press **Code → Codespaces → Create codespace**, then in its terminal run `pip install -e . && python -m fravel.app`. Open the port it offers (8080).
+- **Hugging Face Spaces (a public link).** Create a Space with SDK **Docker**, upload every file in this folder, and add these lines at the very top of the Space's README.md:
+  ```
+  ---
+  sdk: docker
+  app_port: 7860
+  ---
+  ```
+  The included `Dockerfile` installs and starts the app.

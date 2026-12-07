@@ -1,0 +1,1525 @@
+{
+ "name": "Vietnam",
+ "currency": "VND",
+ "flight_pp_eur": 800,
+ "passport": {
+  "months_after_arrival": 6,
+  "blank_pages": 2,
+  "text": "valid at least 6 months after the day you arrive, with 2 blank pages and no damage",
+  "source": "vn_docs"
+ },
+ "power": {
+  "text": "220 V, 50 Hz. Most sockets take two-pin plugs (types A and C); sources differ on the exact mix, so bring a universal adapter.",
+  "trust": "ESTIMATED",
+  "source": null
+ },
+ "money": [
+  {
+   "text": "Cash (dong) is still common at markets and street food; cards work in most hotels and malls.",
+   "trust": "ESTIMATED",
+   "source": null
+  },
+  {
+   "text": "Grab shows the fare before you book, which avoids taxi haggling.",
+   "trust": "ESTIMATED",
+   "source": null
+  }
+ ],
+ "sos": {
+  "lines": [
+   [
+    "Police",
+    "113"
+   ],
+   [
+    "Fire",
+    "114"
+   ],
+   [
+    "Ambulance",
+    "115"
+   ]
+  ],
+  "note": "Emergency lines are answered in Vietnamese only.",
+  "source": "vn_sos"
+ },
+ "health": {
+  "text": "Check vaccines and health advice for Vietnam at least 8 weeks before you go (TravelHealthPro or your doctor).",
+  "facts": [
+   {
+    "text": "Dengue fever is spread by mosquitoes in Vietnam. Use repellent and cover up, especially at dawn and dusk.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Carry medicines in their original packaging with a copy of the prescription.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ]
+ },
+ "climate": {
+  "north": [
+   {
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "text": "cool, 15–20 °C; Sapa can be near freezing"
+   },
+   {
+    "months": [
+     3,
+     4
+    ],
+    "text": "warm spring, 20–28 °C, light drizzle"
+   },
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "hot and wet"
+   },
+   {
+    "months": [
+     10,
+     11
+    ],
+    "text": "dry, mild autumn, 20–28 °C"
+   }
+  ],
+  "central": [
+   {
+    "months": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "rainy season with typhoon risk"
+   },
+   {
+    "months": [
+     1,
+     2
+    ],
+    "text": "mild and drier, 20–25 °C"
+   },
+   {
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "text": "hot and mostly dry"
+   }
+  ],
+  "south": [
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "text": "rainy season, short heavy showers"
+   },
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "text": "hot and dry"
+   }
+  ]
+ },
+ "cities": {
+  "Hanoi": {
+   "zone": "north",
+   "airport": "HAN",
+   "coords": [
+    21.03,
+    105.85
+   ],
+   "activities": [
+    {
+     "name": "Old Quarter walk",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Temple of Literature",
+     "tags": "c",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hoan Kiem Lake at dawn",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Street food tour",
+     "tags": "f",
+     "cost_eur": 25,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Water puppet show",
+     "tags": "ck",
+     "cost_eur": 6,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Museum of Ethnology",
+     "tags": "ck",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "West Lake at sunset",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Bia hoi corner in the evening",
+     "tags": "xf",
+     "cost_eur": 4,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Pho",
+     "flags": "sa",
+     "note": "Beef broth; vegetarian pho (phở chay) exists"
+    },
+    {
+     "name": "Bun cha",
+     "flags": "kp",
+     "note": "Grilled pork with noodles"
+    },
+    {
+     "name": "Egg coffee",
+     "flags": "v",
+     "note": ""
+    },
+    {
+     "name": "Banh cuon (rice rolls)",
+     "flags": "k",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Old Quarter",
+     "suits": "Walkable, lively, noisy at night"
+    },
+    {
+     "area": "French Quarter",
+     "suits": "Quieter, pricier"
+    },
+    {
+     "area": "West Lake",
+     "suits": "Calm, better for longer stays"
+    }
+   ],
+   "look_forward": "Egg coffee by Hoan Kiem Lake"
+  },
+  "Ha Long Bay": {
+   "zone": "north",
+   "airport": "HAN",
+   "coords": [
+    20.95,
+    107.07
+   ],
+   "activities": [
+    {
+     "name": "Bay cruise with caves",
+     "tags": "nak",
+     "cost_eur": 90,
+     "note": "book ahead",
+     "indoor": true,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Kayaking among the islands",
+     "tags": "a",
+     "cost_eur": 20,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Sunset on deck",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Sung Sot cave",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ti Top island viewpoint",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Cooking demo on board",
+     "tags": "f",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Seafood on board",
+     "flags": "s",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "An overnight cruise",
+     "suits": "Most visitors sleep on the boat"
+    }
+   ],
+   "look_forward": "Sunrise over the limestone islands"
+  },
+  "Ninh Binh": {
+   "zone": "north",
+   "airport": "HAN",
+   "coords": [
+    20.25,
+    105.97
+   ],
+   "activities": [
+    {
+     "name": "Trang An boat ride",
+     "tags": "nk",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Climb to Hang Mua viewpoint",
+     "tags": "a",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Cycling through rice fields",
+     "tags": "an",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Bai Dinh pagoda",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Tam Coc boat ride",
+     "tags": "n",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hoa Lu ancient capital",
+     "tags": "c",
+     "cost_eur": 1,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Com chay (crispy rice)",
+     "flags": "v",
+     "note": ""
+    },
+    {
+     "name": "Goat dishes",
+     "flags": "",
+     "note": "A local speciality"
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Tam Coc",
+     "suits": "Rice-field views, near the boat rides"
+    }
+   ],
+   "look_forward": "A boat through rice-field caves"
+  },
+  "Sapa": {
+   "zone": "north",
+   "airport": "HAN",
+   "coords": [
+    22.34,
+    103.84
+   ],
+   "activities": [
+    {
+     "name": "Rice-terrace trek with a local guide",
+     "tags": "na",
+     "cost_eur": 20,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Fansipan cable car",
+     "tags": "ak",
+     "cost_eur": 35,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Cat Cat village",
+     "tags": "c",
+     "cost_eur": 4,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Sapa market",
+     "tags": "s",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ham Rong mountain",
+     "tags": "n",
+     "cost_eur": 3,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ta Van homestay dinner",
+     "tags": "f",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Hotpot",
+     "flags": "sa",
+     "note": "Ask for a vegetable broth"
+    },
+    {
+     "name": "Grilled street skewers",
+     "flags": "k",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Sapa town",
+     "suits": "Shops and transport"
+    },
+    {
+     "area": "A valley homestay",
+     "suits": "Quiet, trekking from the door"
+    }
+   ],
+   "look_forward": "Clouds over the terraces"
+  },
+  "Hue": {
+   "zone": "central",
+   "airport": "HUI",
+   "coords": [
+    16.46,
+    107.59
+   ],
+   "activities": [
+    {
+     "name": "Imperial City",
+     "tags": "c",
+     "cost_eur": 8,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Thien Mu Pagoda",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Royal tombs by bike",
+     "tags": "ca",
+     "cost_eur": 8,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hue specialities dinner",
+     "tags": "f",
+     "cost_eur": 12,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Perfume River boat",
+     "tags": "n",
+     "cost_eur": 6,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Dong Ba market",
+     "tags": "s",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Bun bo Hue",
+     "flags": "ks",
+     "note": "Spicy beef noodle soup with pork"
+    },
+    {
+     "name": "Temple vegetarian food",
+     "flags": "v",
+     "note": "Hue is known for it"
+    },
+    {
+     "name": "Banh khoai",
+     "flags": "ksp",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "South bank of the river",
+     "suits": "Restaurants and walks to the citadel"
+    }
+   ],
+   "look_forward": "Lanterns on the Perfume River"
+  },
+  "Da Nang": {
+   "zone": "central",
+   "airport": "DAD",
+   "coords": [
+    16.05,
+    108.2
+   ],
+   "activities": [
+    {
+     "name": "My Khe Beach",
+     "tags": "bk",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Marble Mountains",
+     "tags": "cn",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Son Tra Peninsula ride",
+     "tags": "n",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ba Na Hills and Golden Bridge",
+     "tags": "ak",
+     "cost_eur": 35,
+     "note": "busy at weekends",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Han Market",
+     "tags": "sf",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Dragon Bridge fire show (weekend nights)",
+     "tags": "x",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Museum of Cham Sculpture",
+     "tags": "c",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Seafood dinner on the beach",
+     "tags": "f",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Mi Quang",
+     "flags": "ksp",
+     "note": "Turmeric noodles, often with peanuts"
+    },
+    {
+     "name": "Seafood by the beach",
+     "flags": "s",
+     "note": ""
+    },
+    {
+     "name": "Banh xeo",
+     "flags": "ksp",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "My Khe Beach",
+     "suits": "Beach days"
+    },
+    {
+     "area": "Han River",
+     "suits": "City life and the bridges"
+    }
+   ],
+   "look_forward": "The Dragon Bridge on a weekend night"
+  },
+  "Hoi An": {
+   "zone": "central",
+   "airport": "DAD",
+   "coords": [
+    15.88,
+    108.33
+   ],
+   "activities": [
+    {
+     "name": "Ancient Town walk",
+     "tags": "c",
+     "cost_eur": 5,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Lantern boat on the river",
+     "tags": "xn",
+     "cost_eur": 4,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Cooking class",
+     "tags": "f",
+     "cost_eur": 30,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Tailor fitting",
+     "tags": "s",
+     "cost_eur": 60,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "An Bang Beach",
+     "tags": "b",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "My Son Sanctuary",
+     "tags": "c",
+     "cost_eur": 7,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Basket boats at Cam Thanh",
+     "tags": "ak",
+     "cost_eur": 8,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Cao lau",
+     "flags": "kw",
+     "note": "Local noodles with pork"
+    },
+    {
+     "name": "Banh mi",
+     "flags": "kwa",
+     "note": "Vegetarian versions exist"
+    },
+    {
+     "name": "Com ga (chicken rice)",
+     "flags": "",
+     "note": ""
+    },
+    {
+     "name": "White rose dumplings",
+     "flags": "s",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Edge of the Ancient Town",
+     "suits": "Walk in at night"
+    },
+    {
+     "area": "An Bang Beach",
+     "suits": "Quiet; you’ll need a bike or Grab"
+    }
+   ],
+   "look_forward": "A lantern boat at dusk"
+  },
+  "Ho Chi Minh City": {
+   "zone": "south",
+   "airport": "SGN",
+   "coords": [
+    10.78,
+    106.7
+   ],
+   "activities": [
+    {
+     "name": "War Remnants Museum",
+     "tags": "c",
+     "cost_eur": 2,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Ben Thanh Market",
+     "tags": "sf",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Cu Chi Tunnels",
+     "tags": "ca",
+     "cost_eur": 15,
+     "note": "",
+     "indoor": true,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Mekong Delta day trip",
+     "tags": "n",
+     "cost_eur": 35,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Rooftop bar",
+     "tags": "x",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Post Office and cathedral",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Street food by scooter",
+     "tags": "f",
+     "cost_eur": 40,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Com tam (broken rice)",
+     "flags": "k",
+     "note": ""
+    },
+    {
+     "name": "Vegetarian chay restaurants",
+     "flags": "v",
+     "note": "Often near pagodas"
+    },
+    {
+     "name": "Bun thit nuong",
+     "flags": "kp",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "District 1",
+     "suits": "Central, most sights"
+    },
+    {
+     "area": "District 3",
+     "suits": "Local feel, quieter"
+    }
+   ],
+   "look_forward": "Street food by scooter"
+  },
+  "Phu Quoc": {
+   "zone": "south",
+   "airport": "PQC",
+   "coords": [
+    10.23,
+    103.96
+   ],
+   "activities": [
+    {
+     "name": "Beach day",
+     "tags": "bk",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Snorkel trip to the southern islands",
+     "tags": "an",
+     "cost_eur": 30,
+     "note": "",
+     "indoor": false,
+     "step_free": false,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Night market",
+     "tags": "fs",
+     "cost_eur": 10,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Hon Thom cable car",
+     "tags": "ak",
+     "cost_eur": 25,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Phu Quoc prison museum",
+     "tags": "c",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": true,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    },
+    {
+     "name": "Sao Beach",
+     "tags": "b",
+     "cost_eur": 0,
+     "note": "",
+     "indoor": false,
+     "step_free": true,
+     "trust": "ESTIMATED"
+    }
+   ],
+   "food": [
+    {
+     "name": "Night-market seafood",
+     "flags": "s",
+     "note": ""
+    },
+    {
+     "name": "Fish sauce tasting",
+     "flags": "s",
+     "note": ""
+    }
+   ],
+   "stay_areas": [
+    {
+     "area": "Long Beach (Duong Dong)",
+     "suits": "Sunsets, restaurants, night market"
+    }
+   ],
+   "look_forward": "Sunset at Long Beach"
+  }
+ },
+ "airports": {
+  "HAN": {
+   "name": "Noi Bai",
+   "lat": 21.22,
+   "lng": 105.81
+  },
+  "DAD": {
+   "name": "Da Nang",
+   "lat": 16.04,
+   "lng": 108.2
+  },
+  "SGN": {
+   "name": "Tan Son Nhat",
+   "lat": 10.82,
+   "lng": 106.66
+  },
+  "HUI": {
+   "name": "Phu Bai",
+   "lat": 16.4,
+   "lng": 107.7
+  },
+  "PQC": {
+   "name": "Phu Quoc",
+   "lat": 10.17,
+   "lng": 103.99
+  }
+ },
+ "legs": {
+  "Hanoi|Ha Long Bay": [
+   {
+    "name": "Limousine shuttle bus",
+    "mode": "bus",
+    "hours": 2.75,
+    "changes": 0,
+    "eur": 12,
+    "comfort": 4,
+    "recommended": true,
+    "note": "Hotel pick-up in the Old Quarter.",
+    "step_free": false
+   },
+   {
+    "name": "Private car",
+    "mode": "car",
+    "hours": 2.5,
+    "changes": 0,
+    "eur": 60,
+    "comfort": 5,
+    "recommended": false,
+    "note": "Split between a group it costs little more.",
+    "step_free": true
+   },
+   {
+    "name": "Public bus",
+    "mode": "bus",
+    "hours": 3.5,
+    "changes": 0,
+    "eur": 6,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Hanoi|Ninh Binh": [
+   {
+    "name": "Limousine bus",
+    "mode": "bus",
+    "hours": 2,
+    "changes": 0,
+    "eur": 8,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": false
+   },
+   {
+    "name": "Train",
+    "mode": "train",
+    "hours": 2.5,
+    "changes": 0,
+    "eur": 6,
+    "comfort": 3,
+    "recommended": false,
+    "note": "From Hanoi Station.",
+    "step_free": true
+   },
+   {
+    "name": "Private car",
+    "mode": "car",
+    "hours": 2,
+    "changes": 0,
+    "eur": 40,
+    "comfort": 5,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Hanoi|Sapa": [
+   {
+    "name": "Sleeper bus",
+    "mode": "bus",
+    "hours": 6,
+    "changes": 0,
+    "eur": 15,
+    "comfort": 3,
+    "recommended": true,
+    "note": "",
+    "step_free": false
+   },
+   {
+    "name": "Night train to Lao Cai, then bus",
+    "mode": "train",
+    "hours": 9,
+    "changes": 1,
+    "eur": 30,
+    "comfort": 4,
+    "recommended": false,
+    "note": "A real bed, but a transfer at dawn.",
+    "step_free": true
+   }
+  ],
+  "Hanoi|Hue": [
+   {
+    "name": "Flight",
+    "mode": "plane",
+    "hours": 1.25,
+    "changes": 0,
+    "eur": 50,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Night train",
+    "mode": "train",
+    "hours": 13,
+    "changes": 0,
+    "eur": 40,
+    "comfort": 3,
+    "recommended": false,
+    "note": "Sleeper berth; saves a night in a hotel.",
+    "step_free": true
+   }
+  ],
+  "Hanoi|Da Nang": [
+   {
+    "name": "Flight",
+    "mode": "plane",
+    "hours": 1.3,
+    "changes": 0,
+    "eur": 50,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Night train",
+    "mode": "train",
+    "hours": 16,
+    "changes": 0,
+    "eur": 45,
+    "comfort": 3,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Hue|Da Nang": [
+   {
+    "name": "Train over the Hai Van Pass",
+    "mode": "train",
+    "hours": 2.5,
+    "changes": 0,
+    "eur": 6,
+    "comfort": 4,
+    "recommended": true,
+    "note": "One of the most scenic rides in Vietnam.",
+    "step_free": true
+   },
+   {
+    "name": "Private car via the pass",
+    "mode": "car",
+    "hours": 2.5,
+    "changes": 0,
+    "eur": 45,
+    "comfort": 5,
+    "recommended": false,
+    "note": "Stops at viewpoints on the way.",
+    "step_free": true
+   },
+   {
+    "name": "Bus",
+    "mode": "bus",
+    "hours": 3,
+    "changes": 0,
+    "eur": 5,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Hue|Hoi An": [
+   {
+    "name": "Private car via the Hai Van Pass",
+    "mode": "car",
+    "hours": 3,
+    "changes": 0,
+    "eur": 55,
+    "comfort": 5,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Train to Da Nang, then Grab",
+    "mode": "train",
+    "hours": 3.25,
+    "changes": 1,
+    "eur": 18,
+    "comfort": 4,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Da Nang|Hoi An": [
+   {
+    "name": "Grab or taxi",
+    "mode": "car",
+    "hours": 0.75,
+    "changes": 0,
+    "eur": 12,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Public bus",
+    "mode": "bus",
+    "hours": 1,
+    "changes": 0,
+    "eur": 1,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ],
+  "Hoi An|Ho Chi Minh City": [
+   {
+    "name": "Grab to Da Nang airport, then flight",
+    "mode": "plane",
+    "hours": 2.5,
+    "changes": 1,
+    "eur": 55,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Night train from Da Nang",
+    "mode": "train",
+    "hours": 17,
+    "changes": 1,
+    "eur": 50,
+    "comfort": 3,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Da Nang|Ho Chi Minh City": [
+   {
+    "name": "Flight",
+    "mode": "plane",
+    "hours": 1.3,
+    "changes": 0,
+    "eur": 50,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Night train",
+    "mode": "train",
+    "hours": 17,
+    "changes": 0,
+    "eur": 50,
+    "comfort": 3,
+    "recommended": false,
+    "note": "",
+    "step_free": true
+   }
+  ],
+  "Ho Chi Minh City|Phu Quoc": [
+   {
+    "name": "Flight",
+    "mode": "plane",
+    "hours": 1,
+    "changes": 0,
+    "eur": 40,
+    "comfort": 4,
+    "recommended": true,
+    "note": "",
+    "step_free": true
+   },
+   {
+    "name": "Bus and ferry",
+    "mode": "bus",
+    "hours": 9,
+    "changes": 1,
+    "eur": 20,
+    "comfort": 2,
+    "recommended": false,
+    "note": "",
+    "step_free": false
+   }
+  ]
+ },
+ "transfers": {
+  "HAN": [
+   {
+    "text": "Noi Bai to the Old Quarter, 45–60 minutes. Bus 86: about 45,000 VND. Grab: about 200,000–280,000 VND, price shown before you book. Metered taxi: about 280,000–380,000 VND.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Avoid fixed-price drivers who approach you inside the arrivals hall.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "DAD": [
+   {
+    "text": "Da Nang airport is close to the city: about 15 minutes by Grab. Hoi An is about 45 minutes.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "SGN": [
+   {
+    "text": "Tan Son Nhat to District 1: about 30–45 minutes by Grab, depending on traffic.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "HUI": [
+   {
+    "text": "Phu Bai airport to Hue centre: about 25 minutes by Grab or taxi.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "PQC": [
+   {
+    "text": "Phu Quoc airport to Long Beach: about 15 minutes by Grab.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ]
+ },
+ "guide": {
+  "arrive": [
+   {
+    "text": "Carry your printed e-visa approval (if you need one) and your first hotel’s address for the immigration desk.",
+    "trust": "VERIFIED",
+    "source": "vn_docs"
+   },
+   {
+    "text": "Buy a local SIM or set up an eSIM in arrivals; it’s needed for Grab.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Take out some dong at an airport ATM; expect a fee for each withdrawal.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Book your ride into town on Grab, where the fare is fixed before you get in.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "around": [
+   {
+    "text": "Grab (cars and motorbikes) is the easiest way around cities, with the price shown first.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Between cities: domestic flights for long distances, trains for scenery (Hue to Da Nang over the Hai Van Pass), sleeper buses to save money.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Cross streets slowly and steadily; motorbikes flow around you. Don’t run.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "money": [
+   {
+    "text": "Cash (dong) is still common at markets and street food; cards work in most hotels and malls.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Prices have many zeros: 100,000 ₫ is about €3.40. Check notes twice; 20,000 and 500,000 look similar.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "connect": [
+   {
+    "text": "Local SIMs are cheap and fast; an eSIM avoids queues.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "manners": [
+   {
+    "text": "Cover shoulders and knees at temples and pagodas, and take shoes off where others do.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Bargain politely at markets, not in shops with marked prices.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Ask before photographing people, especially in villages.",
+    "trust": "ESTIMATED",
+    "source": null
+   }
+  ],
+  "safety": [
+   {
+    "text": "In big cities, keep your phone and bag away from the roadside: snatching from motorbikes happens.",
+    "trust": "ESTIMATED",
+    "source": null
+   },
+   {
+    "text": "Only apply for the e-visa on the official portal; look-alike sites charge more.",
+    "trust": "VERIFIED",
+    "source": "vn_scam"
+   }
+  ]
+ },
+ "diet_notes": {
+  "vegetarian": "Fish sauce (nước mắm) is in most dishes and dips. Look for “chay” restaurants, often near pagodas, which are fully vegetarian.",
+  "halal": "Pork is very common. Halal restaurants are mainly in Ho Chi Minh City, Hanoi and Da Nang; seafood dishes are an easier choice elsewhere.",
+  "nuts": "Peanuts are everywhere: crushed on noodles, in dipping sauces and spring-roll dips. Show the card every time.",
+  "gluten": "Rice noodles and rice paper are naturally gluten-free, but soy sauce and some marinades contain wheat."
+ },
+ "phrases": {
+  "language": "Vietnamese",
+  "rows": [
+   [
+    "Hello",
+    "Xin chào"
+   ],
+   [
+    "Thank you",
+    "Cảm ơn"
+   ],
+   [
+    "How much is it?",
+    "Bao nhiêu tiền?"
+   ],
+   [
+    "Where is …?",
+    "… ở đâu?"
+   ],
+   [
+    "Please help me!",
+    "Giúp tôi với!"
+   ],
+   [
+    "I don’t understand",
+    "Tôi không hiểu"
+   ]
+  ],
+  "diet": {
+   "vegetarian": "Tôi ăn chay. Tôi không ăn thịt và cá.",
+   "halal": "Tôi chỉ ăn đồ Halal. Tôi không ăn thịt lợn và không uống rượu.",
+   "nuts": "Tôi bị dị ứng với các loại hạt.",
+   "gluten": "Tôi không ăn được gluten (bột mì)."
+  }
+ },
+ "costs": {
+  "save": {
+   "room": 22,
+   "food": 15,
+   "local": 5,
+   "act": 8
+  },
+  "balanced": {
+   "room": 55,
+   "food": 30,
+   "local": 12,
+   "act": 20
+  },
+  "comfort": {
+   "room": 170,
+   "food": 65,
+   "local": 30,
+   "act": 50
+  }
+ }
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fravel"
+version = "0.1.0"
+description = "FRAVEL: a trip plan you can trust, alone or together"
+requires-python = ">=3.12"
+dependencies = [
+  "nicegui>=2.0", "sqlmodel>=0.0.22", "pydantic>=2.6", "httpx>=0.27", "anthropic>=0.40",
+  "babel>=2.14", "icalendar>=5.0", "reportlab>=4.0", "python-dateutil>=2.9",
+]
+
+[project.scripts]
+fravel = "fravel.app:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "playwright>=1.44", "ruff>=0.5", "mypy>=1.10"]
+
+[tool.setuptools.packages.find]
+include = ["fravel*"]
+
+[tool.setuptools.package-data]
+fravel = ["data/*.json", "data/destinations/*.json", "i18n/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["e2e: browser end-to-end tests (start the app)"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

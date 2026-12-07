@@ -1,0 +1,2667 @@
+{
+ "DEST": {
+  "Vietnam": {
+   "cur": "VND",
+   "sym": "₫",
+   "rate": 29000,
+   "step": 1000,
+   "rateLabel": "ESTIMATED",
+   "rateNote": "about ₫29,000 per € (market rate, late 2026; it moves daily)",
+   "flightPP": 800,
+   "flightNote": "return economy from Europe, estimate",
+   "power": {
+    "t": "220 V, 50 Hz. Most sockets take two-pin plugs (types A and C); sources differ on the exact mix, so bring a universal adapter.",
+    "label": "ESTIMATED"
+   },
+   "money": [
+    {
+     "t": "Cash (dong) is still common at markets and street food; cards work in most hotels and malls.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Grab shows the fare before you book, which avoids taxi haggling.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "sos": {
+    "lines": [
+     [
+      "Police",
+      "113"
+     ],
+     [
+      "Fire",
+      "114"
+     ],
+     [
+      "Ambulance",
+      "115"
+     ]
+    ],
+    "src": "vn_sos",
+    "note": "Emergency lines are answered in Vietnamese only."
+   },
+   "passport": {
+    "months": 6,
+    "pages": 2,
+    "src": "vn_docs",
+    "text": "valid at least 6 months after the day you arrive, with 2 blank pages and no damage"
+   },
+   "health": "Check vaccines and health advice for Vietnam at least 8 weeks before you go (TravelHealthPro or your doctor).",
+   "cities": {
+    "Hanoi": [
+     "north",
+     "HAN",
+     [
+      [
+       "Old Quarter walk",
+       "c",
+       0
+      ],
+      [
+       "Temple of Literature",
+       "c",
+       2
+      ],
+      [
+       "Hoan Kiem Lake at dawn",
+       "n",
+       0
+      ],
+      [
+       "Street food tour",
+       "f",
+       25
+      ],
+      [
+       "Water puppet show",
+       "ck",
+       6
+      ],
+      [
+       "Museum of Ethnology",
+       "ck",
+       2
+      ],
+      [
+       "West Lake at sunset",
+       "n",
+       0
+      ],
+      [
+       "Bia hoi corner in the evening",
+       "xf",
+       4
+      ]
+     ]
+    ],
+    "Ha Long Bay": [
+     "north",
+     "",
+     [
+      [
+       "Bay cruise with caves",
+       "nak",
+       90,
+       "book ahead"
+      ],
+      [
+       "Kayaking among the islands",
+       "a",
+       20
+      ],
+      [
+       "Sunset on deck",
+       "n",
+       0
+      ]
+     ]
+    ],
+    "Ninh Binh": [
+     "north",
+     "",
+     [
+      [
+       "Trang An boat ride",
+       "nk",
+       10
+      ],
+      [
+       "Climb to Hang Mua viewpoint",
+       "a",
+       5
+      ],
+      [
+       "Cycling through rice fields",
+       "an",
+       5
+      ]
+     ]
+    ],
+    "Sapa": [
+     "north",
+     "",
+     [
+      [
+       "Rice-terrace trek with a local guide",
+       "na",
+       20
+      ],
+      [
+       "Fansipan cable car",
+       "ak",
+       35
+      ],
+      [
+       "Cat Cat village",
+       "c",
+       4
+      ]
+     ]
+    ],
+    "Hue": [
+     "central",
+     "HUI",
+     [
+      [
+       "Imperial City",
+       "c",
+       8
+      ],
+      [
+       "Thien Mu Pagoda",
+       "c",
+       0
+      ],
+      [
+       "Royal tombs by bike",
+       "ca",
+       8
+      ],
+      [
+       "Hue specialities dinner",
+       "f",
+       12
+      ],
+      [
+       "Perfume River boat",
+       "n",
+       6
+      ]
+     ]
+    ],
+    "Da Nang": [
+     "central",
+     "DAD",
+     [
+      [
+       "My Khe Beach",
+       "bk",
+       0
+      ],
+      [
+       "Marble Mountains",
+       "cn",
+       2
+      ],
+      [
+       "Son Tra Peninsula ride",
+       "n",
+       0
+      ],
+      [
+       "Ba Na Hills and Golden Bridge",
+       "ak",
+       35,
+       "busy at weekends"
+      ],
+      [
+       "Han Market",
+       "sf",
+       0
+      ],
+      [
+       "Dragon Bridge fire show (weekend nights)",
+       "x",
+       0
+      ],
+      [
+       "Museum of Cham Sculpture",
+       "c",
+       2
+      ],
+      [
+       "Seafood dinner on the beach",
+       "f",
+       15
+      ]
+     ]
+    ],
+    "Hoi An": [
+     "central",
+     "",
+     [
+      [
+       "Ancient Town walk",
+       "c",
+       5
+      ],
+      [
+       "Lantern boat on the river",
+       "xn",
+       4
+      ],
+      [
+       "Cooking class",
+       "f",
+       30
+      ],
+      [
+       "Tailor fitting",
+       "s",
+       60
+      ],
+      [
+       "An Bang Beach",
+       "b",
+       0
+      ],
+      [
+       "My Son Sanctuary",
+       "c",
+       7
+      ],
+      [
+       "Basket boats at Cam Thanh",
+       "ak",
+       8
+      ]
+     ]
+    ],
+    "Ho Chi Minh City": [
+     "south",
+     "SGN",
+     [
+      [
+       "War Remnants Museum",
+       "c",
+       2
+      ],
+      [
+       "Ben Thanh Market",
+       "sf",
+       0
+      ],
+      [
+       "Cu Chi Tunnels",
+       "ca",
+       15
+      ],
+      [
+       "Mekong Delta day trip",
+       "n",
+       35
+      ],
+      [
+       "Rooftop bar",
+       "x",
+       10
+      ],
+      [
+       "Post Office and cathedral",
+       "c",
+       0
+      ],
+      [
+       "Street food by scooter",
+       "f",
+       40
+      ]
+     ]
+    ],
+    "Phu Quoc": [
+     "south",
+     "PQC",
+     [
+      [
+       "Beach day",
+       "bk",
+       0
+      ],
+      [
+       "Snorkel trip to the southern islands",
+       "an",
+       30
+      ],
+      [
+       "Night market",
+       "fs",
+       10
+      ],
+      [
+       "Hon Thom cable car",
+       "ak",
+       25
+      ]
+     ]
+    ]
+   },
+   "hops": {
+    "Hanoi|Ha Long Bay": [
+     "Shuttle bus",
+     3,
+     12
+    ],
+    "Hanoi|Ninh Binh": [
+     "Bus or car",
+     2,
+     8
+    ],
+    "Hanoi|Sapa": [
+     "Sleeper bus",
+     6,
+     15
+    ],
+    "Hanoi|Hue": [
+     "Flight",
+     1.2,
+     50
+    ],
+    "Hanoi|Da Nang": [
+     "Flight",
+     1.3,
+     50
+    ],
+    "Hue|Da Nang": [
+     "Train over the Hai Van Pass",
+     2.5,
+     6
+    ],
+    "Hue|Hoi An": [
+     "Car via the Hai Van Pass",
+     3,
+     45
+    ],
+    "Da Nang|Hoi An": [
+     "Grab",
+     0.75,
+     12
+    ],
+    "Da Nang|Ho Chi Minh City": [
+     "Flight",
+     1.3,
+     50
+    ],
+    "Hoi An|Ho Chi Minh City": [
+     "Grab to DAD, then flight",
+     2.5,
+     62
+    ],
+    "Ho Chi Minh City|Phu Quoc": [
+     "Flight",
+     1,
+     45
+    ],
+    "Hanoi|Ho Chi Minh City": [
+     "Flight",
+     2.1,
+     60
+    ]
+   },
+   "hopDefault": [
+    "Domestic flight",
+    1.5,
+    55
+   ],
+   "climate": {
+    "north": [
+     [
+      [
+       12,
+       1,
+       2
+      ],
+      "cool, 15–20 °C; Sapa can be near freezing"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "warm spring, 20–28 °C, light drizzle"
+     ],
+     [
+      [
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "hot and wet"
+     ],
+     [
+      [
+       10,
+       11
+      ],
+      "dry, mild autumn, 20–28 °C"
+     ]
+    ],
+    "central": [
+     [
+      [
+       9,
+       10,
+       11,
+       12
+      ],
+      "rainy season with typhoon risk"
+     ],
+     [
+      [
+       1,
+       2
+      ],
+      "mild and drier, 20–25 °C"
+     ],
+     [
+      [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "hot and mostly dry"
+     ]
+    ],
+    "south": [
+     [
+      [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "rainy season, short heavy showers"
+     ],
+     [
+      [
+       12,
+       1,
+       2,
+       3,
+       4
+      ],
+      "hot and dry"
+     ]
+    ]
+   }
+  },
+  "Japan": {
+   "cur": "JPY",
+   "sym": "¥",
+   "rate": 174.37,
+   "step": 100,
+   "rateLabel": "VERIFIED",
+   "rateSrc": "ecb",
+   "rateNote": "ECB reference rate €1 = ¥174.37 (1 Dec 2026)",
+   "flightPP": 950,
+   "flightNote": "return economy from Europe, estimate",
+   "power": {
+    "t": "100 V. Plugs are type A (two flat pins); some sockets take type B. 50 Hz in eastern Japan including Tokyo, 60 Hz in the west including Kyoto and Osaka.",
+    "label": "VERIFIED",
+    "src": "jp_power"
+   },
+   "money": [
+    {
+     "t": "Tipping is not practised. IC cards such as Suica and PASMO pay for transport and work in many shops, including big convenience stores.",
+     "label": "VERIFIED",
+     "src": "jp_money"
+    },
+    {
+     "t": "Carry some cash, especially outside big cities: some buses, taxis and ticket machines don’t take cards.",
+     "label": "VERIFIED",
+     "src": "jp_cash"
+    }
+   ],
+   "sos": {
+    "lines": [
+     [
+      "Police",
+      "110"
+     ],
+     [
+      "Fire and ambulance",
+      "119"
+     ],
+     [
+      "Japan Visitor Hotline (English, 24 h)",
+      "050-3816-2787"
+     ]
+    ],
+    "src": "jp_sos",
+    "note": "The visitor hotline also helps in Chinese and Korean."
+   },
+   "passport": {
+    "months": 0,
+    "pages": 1,
+    "src": "jp_pass",
+    "text": "valid for the whole stay, with 1 blank page; no extra validity is required"
+   },
+   "health": "No vaccinations are required for Japan; check routine vaccines and medicines rules before you go.",
+   "cities": {
+    "Tokyo": [
+     "east",
+     "HND",
+     [
+      [
+       "Senso-ji in Asakusa",
+       "ck",
+       0
+      ],
+      [
+       "Shibuya Crossing and Shibuya Sky",
+       "x",
+       15
+      ],
+      [
+       "Meiji Jingu shrine",
+       "c",
+       0
+      ],
+      [
+       "Tsukiji Outer Market breakfast",
+       "f",
+       20
+      ],
+      [
+       "teamLab digital art museum",
+       "k",
+       25,
+       "book ahead"
+      ],
+      [
+       "Omoide Yokocho alleys",
+       "xf",
+       25
+      ],
+      [
+       "Akihabara",
+       "s",
+       0
+      ],
+      [
+       "Ueno Park and museums",
+       "ck",
+       6
+      ],
+      [
+       "Ghibli Museum",
+       "k",
+       7,
+       "tickets sell out; book early"
+      ]
+     ]
+    ],
+    "Hakone": [
+     "east",
+     "",
+     [
+      [
+       "Open-Air Museum",
+       "ck",
+       12
+      ],
+      [
+       "Lake Ashi boat",
+       "nk",
+       8
+      ],
+      [
+       "Onsen bath",
+       "w",
+       15
+      ],
+      [
+       "Owakudani ropeway",
+       "n",
+       15
+      ]
+     ]
+    ],
+    "Kyoto": [
+     "west",
+     "",
+     [
+      [
+       "Fushimi Inari at sunrise",
+       "c",
+       0
+      ],
+      [
+       "Kiyomizu-dera",
+       "c",
+       3
+      ],
+      [
+       "Arashiyama bamboo grove and Tenryu-ji",
+       "nc",
+       5
+      ],
+      [
+       "Kinkaku-ji",
+       "c",
+       3
+      ],
+      [
+       "Gion at dusk",
+       "x",
+       0
+      ],
+      [
+       "Nishiki Market",
+       "f",
+       15
+      ],
+      [
+       "Tea ceremony",
+       "c",
+       25
+      ],
+      [
+       "Philosopher’s Path",
+       "n",
+       0
+      ]
+     ]
+    ],
+    "Nara": [
+     "west",
+     "",
+     [
+      [
+       "Todai-ji and the deer park",
+       "ck",
+       5
+      ]
+     ]
+    ],
+    "Osaka": [
+     "west",
+     "KIX",
+     [
+      [
+       "Dotonbori street food",
+       "fx",
+       20
+      ],
+      [
+       "Osaka Castle",
+       "ck",
+       4
+      ],
+      [
+       "Kuromon Market",
+       "f",
+       15
+      ],
+      [
+       "Universal Studios Japan",
+       "ka",
+       60,
+       "buy tickets ahead"
+      ],
+      [
+       "Shinsekai",
+       "fx",
+       10
+      ],
+      [
+       "Umeda Sky Building",
+       "x",
+       10
+      ]
+     ]
+    ],
+    "Hiroshima": [
+     "west",
+     "HIJ",
+     [
+      [
+       "Peace Memorial Park and Museum",
+       "c",
+       2
+      ],
+      [
+       "Miyajima and Itsukushima Shrine",
+       "cn",
+       10
+      ],
+      [
+       "Okonomiyaki dinner",
+       "f",
+       10
+      ]
+     ]
+    ],
+    "Kanazawa": [
+     "west",
+     "",
+     [
+      [
+       "Kenroku-en garden",
+       "n",
+       2
+      ],
+      [
+       "Omicho Market",
+       "f",
+       15
+      ],
+      [
+       "Higashi Chaya district",
+       "c",
+       0
+      ],
+      [
+       "21st Century Museum",
+       "ck",
+       3
+      ]
+     ]
+    ],
+    "Sapporo": [
+     "north",
+     "CTS",
+     [
+      [
+       "Odori Park",
+       "nk",
+       0
+      ],
+      [
+       "Ramen alley",
+       "f",
+       10
+      ],
+      [
+       "Otaru day trip",
+       "cs",
+       10
+      ],
+      [
+       "Jozankei onsen",
+       "w",
+       15
+      ]
+     ]
+    ]
+   },
+   "hops": {
+    "Tokyo|Kyoto": [
+     "Shinkansen",
+     2.25,
+     85
+    ],
+    "Tokyo|Osaka": [
+     "Shinkansen",
+     2.5,
+     90
+    ],
+    "Tokyo|Hakone": [
+     "Train",
+     1.5,
+     15
+    ],
+    "Hakone|Kyoto": [
+     "Train and Shinkansen",
+     3,
+     75
+    ],
+    "Kyoto|Osaka": [
+     "Train",
+     0.5,
+     4
+    ],
+    "Kyoto|Nara": [
+     "Train",
+     0.75,
+     5
+    ],
+    "Osaka|Nara": [
+     "Train",
+     0.75,
+     5
+    ],
+    "Osaka|Hiroshima": [
+     "Shinkansen",
+     1.5,
+     70
+    ],
+    "Kyoto|Hiroshima": [
+     "Shinkansen",
+     1.75,
+     75
+    ],
+    "Tokyo|Kanazawa": [
+     "Shinkansen",
+     2.5,
+     90
+    ],
+    "Kanazawa|Kyoto": [
+     "Limited express",
+     2.25,
+     45
+    ],
+    "Tokyo|Sapporo": [
+     "Flight",
+     1.6,
+     80
+    ]
+   },
+   "hopDefault": [
+    "Train",
+    2,
+    60
+   ],
+   "climate": {
+    "east": [
+     [
+      [
+       12,
+       1,
+       2
+      ],
+      "cold and dry, 0–10 °C"
+     ],
+     [
+      [
+       3,
+       4,
+       5
+      ],
+      "spring, 10–20 °C; cherry blossom around late March"
+     ],
+     [
+      [
+       6,
+       7,
+       8
+      ],
+      "rainy June, then hot and humid"
+     ],
+     [
+      [
+       9
+      ],
+      "hot, with typhoon risk"
+     ],
+     [
+      [
+       10,
+       11
+      ],
+      "autumn, 12–22 °C; autumn colours in November"
+     ]
+    ],
+    "west": [
+     [
+      [
+       12,
+       1,
+       2
+      ],
+      "cold, 0–10 °C"
+     ],
+     [
+      [
+       3,
+       4,
+       5
+      ],
+      "spring, 10–20 °C; cherry blossom around late March"
+     ],
+     [
+      [
+       6,
+       7,
+       8
+      ],
+      "rainy June, then hot and humid"
+     ],
+     [
+      [
+       9
+      ],
+      "hot, with typhoon risk"
+     ],
+     [
+      [
+       10,
+       11
+      ],
+      "autumn, 12–22 °C; autumn colours in November"
+     ]
+    ],
+    "north": [
+     [
+      [
+       11,
+       12,
+       1,
+       2,
+       3
+      ],
+      "snow and below freezing"
+     ],
+     [
+      [
+       4,
+       5,
+       6
+      ],
+      "cool spring, 5–18 °C"
+     ],
+     [
+      [
+       7,
+       8
+      ],
+      "mild summer"
+     ],
+     [
+      [
+       9,
+       10
+      ],
+      "crisp autumn, 8–20 °C"
+     ]
+    ]
+   }
+  }
+ },
+ "COSTS": {
+  "Vietnam": {
+   "budget": {
+    "room": 22,
+    "food": 15,
+    "local": 5,
+    "act": 8
+   },
+   "balanced": {
+    "room": 55,
+    "food": 30,
+    "local": 12,
+    "act": 20
+   },
+   "premium": {
+    "room": 170,
+    "food": 65,
+    "local": 30,
+    "act": 50
+   }
+  },
+  "Japan": {
+   "budget": {
+    "room": 75,
+    "food": 30,
+    "local": 12,
+    "act": 12
+   },
+   "balanced": {
+    "room": 150,
+    "food": 55,
+    "local": 20,
+    "act": 30
+   },
+   "premium": {
+    "room": 380,
+    "food": 110,
+    "local": 40,
+    "act": 70
+   }
+  },
+  "Other": {
+   "budget": {
+    "room": 40,
+    "food": 20,
+    "local": 8,
+    "act": 10
+   },
+   "balanced": {
+    "room": 100,
+    "food": 40,
+    "local": 15,
+    "act": 25
+   },
+   "premium": {
+    "room": 260,
+    "food": 85,
+    "local": 35,
+    "act": 60
+   }
+  }
+ },
+ "RATES": {
+  "EUR": 1,
+  "USD": 1.0907,
+  "GBP": 0.83543,
+  "JPY": 174.37,
+  "INR": 100.8933,
+  "AUD": 1.6403,
+  "CAD": 1.555,
+  "CNY": 7.2691,
+  "KRW": 1447.85,
+  "BRL": 6.0606,
+  "MXN": 21.358,
+  "SGD": 1.4085,
+  "THB": 36.904,
+  "IDR": 20026.07,
+  "PHP": 69.547,
+  "MYR": 4.5079,
+  "HKD": 8.5486,
+  "CHF": 0.9193,
+  "SEK": 11.196,
+  "NOK": 10.6863,
+  "DKK": 7.4737,
+  "PLN": 4.4425,
+  "TRY": 55.4438,
+  "ZAR": 18.9137,
+  "NZD": 2.0037,
+  "ILS": 3.5377,
+  "VND": 29000
+ },
+ "CATS": [
+  [
+   "flights",
+   "Flights"
+  ],
+  [
+   "stay",
+   "Stays"
+  ],
+  [
+   "transport",
+   "Transport"
+  ],
+  [
+   "food",
+   "Food"
+  ],
+  [
+   "activities",
+   "Activities"
+  ],
+  [
+   "other",
+   "Other"
+  ]
+ ],
+ "INTERESTS": [
+  [
+   "c",
+   "Culture"
+  ],
+  [
+   "f",
+   "Food"
+  ],
+  [
+   "n",
+   "Nature"
+  ],
+  [
+   "b",
+   "Beach"
+  ],
+  [
+   "s",
+   "Shopping"
+  ],
+  [
+   "x",
+   "Nightlife"
+  ],
+  [
+   "w",
+   "Wellness"
+  ],
+  [
+   "a",
+   "Adventure"
+  ]
+ ],
+ "SOURCES": {
+  "ecb": {
+   "dest": "any",
+   "label": "European Central Bank reference rates (1 Dec 2026)",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked": "3 Dec 2026"
+  },
+  "jp_ex": {
+   "dest": "Japan",
+   "label": "MOFA Japan: visa exemption (short-term stay)",
+   "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+   "checked": "3 Dec 2026"
+  },
+  "jp_in": {
+   "dest": "Japan",
+   "label": "Consulate-General of Japan in Mumbai: visa fees",
+   "url": "https://www.mumbai.in.emb-japan.go.jp/itpr_en/visa_information.html",
+   "checked": "3 Dec 2026"
+  },
+  "jp_pass": {
+   "dest": "Japan",
+   "label": "Embassy of Japan (Seattle): traveling to Japan quick facts",
+   "url": "https://www.seattle.us.emb-japan.go.jp/itpr_en/TravelingJapanQuickFacts.html",
+   "checked": "3 Dec 2026"
+  },
+  "jp_power": {
+   "dest": "Japan",
+   "label": "Embassy of Japan in Singapore: electricity",
+   "url": "https://www.sg.emb-japan.go.jp/itpr_en/japaninfo_electricity.html",
+   "checked": "3 Dec 2026"
+  },
+  "jp_money": {
+   "dest": "Japan",
+   "label": "GO TOKYO (official Tokyo guide): money",
+   "url": "https://www.gotokyo.org/en/plan/money-in-tokyo/index.html",
+   "checked": "3 Dec 2026"
+  },
+  "jp_cash": {
+   "dest": "Japan",
+   "label": "JNTO: customs and etiquette",
+   "url": "https://www.japan.travel/en/responsible-travel-guide/japanese-customs-and-etiquette/",
+   "checked": "3 Dec 2026"
+  },
+  "jp_sos": {
+   "dest": "Japan",
+   "label": "JNTO Japan Visitor Hotline",
+   "url": "https://www.japan.travel/en/plan/hotline/",
+   "checked": "3 Dec 2026"
+  },
+  "kyototax": {
+   "dest": "Japan",
+   "label": "SoraNews24: Kyoto accommodation tax",
+   "url": "https://soranews24.com/2026/03/03/kyoto-raises-hotel-accommodation-tax-to-fight-overtourism-travelers-could-pay-up-to-10-times-more/",
+   "checked": "26 Nov 2026"
+  },
+  "vn_portal": {
+   "dest": "Vietnam",
+   "label": "Official Vietnam e-visa portal",
+   "url": "https://evisa.gov.vn/",
+   "checked": "3 Dec 2026"
+  },
+  "vn_fee": {
+   "dest": "Vietnam",
+   "label": "Vietcetera: Vietnam visa guide 2026",
+   "url": "https://vietcetera.com/en/vietnam-visa-immigration-master-guide-2026-comprehensive-legal-practical-framework",
+   "checked": "3 Dec 2026"
+  },
+  "vn_proc": {
+   "dest": "Vietnam",
+   "label": "Vietnam Briefing: e-visa guide",
+   "url": "https://www.vietnam-briefing.com/news/vietnam-visa-application.html",
+   "checked": "3 Dec 2026"
+  },
+  "vn_docs": {
+   "dest": "Vietnam",
+   "label": "Vietnam National Authority of Tourism: entry requirements",
+   "url": "https://vietnam.travel/index.php/plan-your-trip/visa-requirements",
+   "checked": "3 Dec 2026"
+  },
+  "vn_fcdo": {
+   "dest": "Vietnam",
+   "label": "UK FCDO: Vietnam entry requirements",
+   "url": "https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements",
+   "checked": "3 Dec 2026"
+  },
+  "vn_ex45": {
+   "dest": "Vietnam",
+   "label": "Ministry of Foreign Affairs of Viet Nam: visa exemption list",
+   "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
+   "checked": "3 Dec 2026"
+  },
+  "vn_ex229": {
+   "dest": "Vietnam",
+   "label": "Tuoi Tre: 45-day waivers for 12 more countries",
+   "url": "https://news.tuoitre.vn/vietnam-grants-45-day-visa-waivers-to-citizens-of-12-countries-starting-august-15-103250811165513466.htm",
+   "checked": "3 Dec 2026"
+  },
+  "vn_embassy": {
+   "dest": "Vietnam",
+   "label": "Embassy of Vietnam in India: e-visa FAQ",
+   "url": "https://vietnamembassydelhi.in/e-visa-application/",
+   "checked": "3 Dec 2026"
+  },
+  "vn_scam": {
+   "dest": "Vietnam",
+   "label": "Vietnam Tourism: official portals and scams",
+   "url": "https://www.vietnamtourism.com/en/which-website-is-legit-for-a-vietnam-visa-the-complete-2026-guide-to-official-portals-scams-and-safe-alternatives",
+   "checked": "3 Dec 2026"
+  },
+  "vn_pay": {
+   "dest": "Vietnam",
+   "label": "Traveller reports (Expat.com forum)",
+   "url": "https://www.expat.com/en/forum/asia/vietnam/1007208-failed-payment.html",
+   "checked": "3 Dec 2026"
+  },
+  "vn_sos": {
+   "dest": "Vietnam",
+   "label": "UK FCDO: Vietnam, getting help",
+   "url": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+   "checked": "3 Dec 2026"
+  },
+  "fcdo_solo": {
+   "dest": "any",
+   "label": "UK FCDO: solo and independent travel",
+   "url": "https://www.gov.uk/guidance/solo-and-independent-travel",
+   "checked": "3 Dec 2026"
+  },
+  "fcdo_check": {
+   "dest": "any",
+   "label": "UK FCDO: foreign travel checklist",
+   "url": "https://www.gov.uk/foreign-travel-checklist",
+   "checked": "3 Dec 2026"
+  },
+  "experian": {
+   "dest": "any",
+   "label": "Experian survey on group travel costs (June 2025)",
+   "url": "https://www.experian.com/blogs/ask-experian/survey-financial-stress-of-traveling-with-friends/",
+   "checked": "3 Dec 2026"
+  },
+  "hostelworld": {
+   "dest": "any",
+   "label": "Hostelworld: 2026 State of Solo Travel",
+   "url": "https://www.hostelworld.com/state-of-solo-travel",
+   "checked": "3 Dec 2026"
+  }
+ },
+ "FOOD": {
+  "Tokyo": [
+   [
+    "Ramen",
+    "kwa",
+    "Broth is usually pork or fish; vegan ramen shops exist"
+   ],
+   [
+    "Sushi at Tsukiji Outer Market",
+    "s",
+    ""
+   ],
+   [
+    "Tempura",
+    "swa",
+    "Vegetable tempura is common; batter is wheat"
+   ],
+   [
+    "Department-store food halls (depachika)",
+    "v",
+    "Something for every diet, good for picnics"
+   ]
+  ],
+  "Hakone": [
+   [
+    "Black eggs at Owakudani",
+    "v",
+    "Eggs boiled in hot springs"
+   ],
+   [
+    "Soba noodles",
+    "wa",
+    "Often mixed with wheat flour"
+   ]
+  ],
+  "Kyoto": [
+   [
+    "Shojin ryori (temple meal)",
+    "v",
+    "Buddhist cooking, fully plant-based"
+   ],
+   [
+    "Yudofu (simmered tofu)",
+    "a",
+    "Ask whether the broth uses fish stock"
+   ],
+   [
+    "Nishiki Market snacks",
+    "s",
+    ""
+   ],
+   [
+    "Matcha sweets",
+    "v",
+    ""
+   ]
+  ],
+  "Nara": [
+   [
+    "Kakinoha-zushi (leaf-wrapped sushi)",
+    "s",
+    ""
+   ]
+  ],
+  "Osaka": [
+   [
+    "Takoyaki",
+    "sw",
+    "Octopus balls in wheat batter"
+   ],
+   [
+    "Okonomiyaki",
+    "kwa",
+    "Often pork; ask for a vegetable one"
+   ],
+   [
+    "Kushikatsu",
+    "kwa",
+    "Fried skewers; some are vegetables"
+   ]
+  ],
+  "Hiroshima": [
+   [
+    "Hiroshima okonomiyaki",
+    "kwa",
+    "Layered with noodles; often pork"
+   ],
+   [
+    "Grilled oysters on Miyajima",
+    "s",
+    ""
+   ]
+  ],
+  "Kanazawa": [
+   [
+    "Seafood bowls at Omicho Market",
+    "s",
+    ""
+   ],
+   [
+    "Gold-leaf soft-serve",
+    "v",
+    ""
+   ]
+  ],
+  "Sapporo": [
+   [
+    "Miso ramen",
+    "kw",
+    ""
+   ],
+   [
+    "Soup curry",
+    "v",
+    "Vegetable versions are common"
+   ],
+   [
+    "Jingisukan (grilled lamb)",
+    "",
+    ""
+   ]
+  ],
+  "Hanoi": [
+   [
+    "Pho",
+    "sa",
+    "Beef broth; vegetarian pho (phở chay) exists"
+   ],
+   [
+    "Bun cha",
+    "kp",
+    "Grilled pork with noodles"
+   ],
+   [
+    "Egg coffee",
+    "v",
+    ""
+   ],
+   [
+    "Banh cuon (rice rolls)",
+    "k",
+    ""
+   ]
+  ],
+  "Ha Long Bay": [
+   [
+    "Seafood on board",
+    "s",
+    ""
+   ]
+  ],
+  "Ninh Binh": [
+   [
+    "Com chay (crispy rice)",
+    "v",
+    ""
+   ],
+   [
+    "Goat dishes",
+    "",
+    "A local speciality"
+   ]
+  ],
+  "Sapa": [
+   [
+    "Hotpot",
+    "sa",
+    "Ask for a vegetable broth"
+   ],
+   [
+    "Grilled street skewers",
+    "k",
+    ""
+   ]
+  ],
+  "Hue": [
+   [
+    "Bun bo Hue",
+    "ks",
+    "Spicy beef noodle soup with pork"
+   ],
+   [
+    "Temple vegetarian food",
+    "v",
+    "Hue is known for it"
+   ],
+   [
+    "Banh khoai",
+    "ksp",
+    ""
+   ]
+  ],
+  "Da Nang": [
+   [
+    "Mi Quang",
+    "ksp",
+    "Turmeric noodles, often with peanuts"
+   ],
+   [
+    "Seafood by the beach",
+    "s",
+    ""
+   ],
+   [
+    "Banh xeo",
+    "ksp",
+    ""
+   ]
+  ],
+  "Hoi An": [
+   [
+    "Cao lau",
+    "kw",
+    "Local noodles with pork"
+   ],
+   [
+    "Banh mi",
+    "kwa",
+    "Vegetarian versions exist"
+   ],
+   [
+    "Com ga (chicken rice)",
+    "",
+    ""
+   ],
+   [
+    "White rose dumplings",
+    "s",
+    ""
+   ]
+  ],
+  "Ho Chi Minh City": [
+   [
+    "Com tam (broken rice)",
+    "k",
+    ""
+   ],
+   [
+    "Vegetarian chay restaurants",
+    "v",
+    "Often near pagodas"
+   ],
+   [
+    "Bun thit nuong",
+    "kp",
+    ""
+   ]
+  ],
+  "Phu Quoc": [
+   [
+    "Night-market seafood",
+    "s",
+    ""
+   ],
+   [
+    "Fish sauce tasting",
+    "s",
+    ""
+   ]
+  ]
+ },
+ "DIET_NOTES": {
+  "Japan": {
+   "vegetarian": "Dashi (fish stock) is in most soups and sauces, including miso soup. Look for shojin ryori, Buddhist temple food, which is fully plant-based.",
+   "halal": "Pork, mirin and sake (alcohol) are common in sauces. Look for halal-certified restaurants, which most big cities list for Muslim visitors.",
+   "nuts": "Peanuts and sesame appear in sauces and dressings. Show the card before you order.",
+   "gluten": "Soy sauce contains wheat and is in most sauces. Ask for tamari or bring gluten-free soy sauce; soba is often mixed with wheat flour."
+  },
+  "Vietnam": {
+   "vegetarian": "Fish sauce (nước mắm) is in most dishes and dips. Look for “chay” restaurants, often near pagodas, which are fully vegetarian.",
+   "halal": "Pork is very common. Halal restaurants are mainly in Ho Chi Minh City, Hanoi and Da Nang; seafood dishes are an easier choice elsewhere.",
+   "nuts": "Peanuts are everywhere: crushed on noodles, in dipping sauces and spring-roll dips. Show the card every time.",
+   "gluten": "Rice noodles and rice paper are naturally gluten-free, but soy sauce and some marinades contain wheat."
+  }
+ },
+ "STAY_AREAS": {
+  "Tokyo": [
+   [
+    "Shinjuku",
+    "Transport hub, late nights, lots of choice"
+   ],
+   [
+    "Asakusa",
+    "Traditional, calmer, often cheaper"
+   ],
+   [
+    "Tokyo Station or Ginza",
+    "Easiest on Shinkansen days"
+   ]
+  ],
+  "Hakone": [
+   [
+    "A ryokan with its own onsen",
+    "The point of staying in Hakone"
+   ]
+  ],
+  "Kyoto": [
+   [
+    "Kyoto Station area",
+    "Easy arrivals and Shinkansen"
+   ],
+   [
+    "Shijo–Kawaramachi",
+    "Central, restaurants on foot"
+   ],
+   [
+    "Gion and Higashiyama",
+    "Atmospheric, pricier"
+   ]
+  ],
+  "Nara": [
+   [
+    "Near Kintetsu-Nara station",
+    "Walk to the park; many visit as a day trip"
+   ]
+  ],
+  "Osaka": [
+   [
+    "Namba",
+    "Food and nightlife"
+   ],
+   [
+    "Umeda",
+    "Transport hub, quieter at night"
+   ]
+  ],
+  "Hiroshima": [
+   [
+    "Near the station",
+    "Shinkansen and Miyajima trains"
+   ],
+   [
+    "Near Peace Park",
+    "Walk to the main sights"
+   ]
+  ],
+  "Kanazawa": [
+   [
+    "Near the station",
+    "Shinkansen and buses"
+   ],
+   [
+    "Korinbo",
+    "Central, near the garden"
+   ]
+  ],
+  "Sapporo": [
+   [
+    "Susukino",
+    "Food and nightlife"
+   ],
+   [
+    "Odori",
+    "Central and walkable"
+   ]
+  ],
+  "Hanoi": [
+   [
+    "Old Quarter",
+    "Walkable, lively, noisy at night"
+   ],
+   [
+    "French Quarter",
+    "Quieter, pricier"
+   ],
+   [
+    "West Lake",
+    "Calm, better for longer stays"
+   ]
+  ],
+  "Ha Long Bay": [
+   [
+    "An overnight cruise",
+    "Most visitors sleep on the boat"
+   ]
+  ],
+  "Ninh Binh": [
+   [
+    "Tam Coc",
+    "Rice-field views, near the boat rides"
+   ]
+  ],
+  "Sapa": [
+   [
+    "Sapa town",
+    "Shops and transport"
+   ],
+   [
+    "A valley homestay",
+    "Quiet, trekking from the door"
+   ]
+  ],
+  "Hue": [
+   [
+    "South bank of the river",
+    "Restaurants and walks to the citadel"
+   ]
+  ],
+  "Da Nang": [
+   [
+    "My Khe Beach",
+    "Beach days"
+   ],
+   [
+    "Han River",
+    "City life and the bridges"
+   ]
+  ],
+  "Hoi An": [
+   [
+    "Edge of the Ancient Town",
+    "Walk in at night"
+   ],
+   [
+    "An Bang Beach",
+    "Quiet; you’ll need a bike or Grab"
+   ]
+  ],
+  "Ho Chi Minh City": [
+   [
+    "District 1",
+    "Central, most sights"
+   ],
+   [
+    "District 3",
+    "Local feel, quieter"
+   ]
+  ],
+  "Phu Quoc": [
+   [
+    "Long Beach (Duong Dong)",
+    "Sunsets, restaurants, night market"
+   ]
+  ]
+ },
+ "TRANSFERS": {
+  "HND": [
+   {
+    "t": "Haneda to central Tokyo: Keikyu line or Tokyo Monorail, about 20–30 minutes. An IC card works on both.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "KIX": [
+   {
+    "t": "Kansai Airport to Kyoto: JR Haruka express, about 75 minutes. To Namba (Osaka): Nankai Rapi:t, about 40 minutes.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "HAN": [
+   {
+    "t": "Noi Bai to the Old Quarter, 45–60 minutes. Bus 86: about 45,000 VND. Grab: about 200,000–280,000 VND, price shown before you book. Metered taxi: about 280,000–380,000 VND.",
+    "label": "ESTIMATED"
+   },
+   {
+    "t": "Avoid fixed-price drivers who approach you inside the arrivals hall.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "DAD": [
+   {
+    "t": "Da Nang airport is close to the city: about 15 minutes by Grab. Hoi An is about 45 minutes.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "SGN": [
+   {
+    "t": "Tan Son Nhat to District 1: about 30–45 minutes by Grab, depending on traffic.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "HUI": [
+   {
+    "t": "Phu Bai airport to Hue centre: about 25 minutes by Grab or taxi.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "PQC": [
+   {
+    "t": "Phu Quoc airport to Long Beach: about 15 minutes by Grab.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "HIJ": [
+   {
+    "t": "Hiroshima airport to the station: airport limousine bus, about 45 minutes.",
+    "label": "ESTIMATED"
+   }
+  ],
+  "CTS": [
+   {
+    "t": "New Chitose to Sapporo: JR Rapid Airport train, about 40 minutes.",
+    "label": "ESTIMATED"
+   }
+  ]
+ },
+ "COORDS": {
+  "Tokyo": [
+   35.68,
+   139.69
+  ],
+  "Hakone": [
+   35.23,
+   139.1
+  ],
+  "Kyoto": [
+   35.01,
+   135.77
+  ],
+  "Nara": [
+   34.69,
+   135.8
+  ],
+  "Osaka": [
+   34.69,
+   135.5
+  ],
+  "Hiroshima": [
+   34.39,
+   132.46
+  ],
+  "Kanazawa": [
+   36.56,
+   136.66
+  ],
+  "Sapporo": [
+   43.06,
+   141.35
+  ],
+  "Hanoi": [
+   21.03,
+   105.85
+  ],
+  "Ha Long Bay": [
+   20.95,
+   107.07
+  ],
+  "Ninh Binh": [
+   20.25,
+   105.97
+  ],
+  "Sapa": [
+   22.34,
+   103.84
+  ],
+  "Hue": [
+   16.46,
+   107.59
+  ],
+  "Da Nang": [
+   16.05,
+   108.2
+  ],
+  "Hoi An": [
+   15.88,
+   108.33
+  ],
+  "Ho Chi Minh City": [
+   10.78,
+   106.7
+  ],
+  "Phu Quoc": [
+   10.23,
+   103.96
+  ]
+ },
+ "AIRPORTS": {
+  "HND": [
+   "Haneda",
+   35.55,
+   139.78
+  ],
+  "NRT": [
+   "Narita",
+   35.77,
+   140.39
+  ],
+  "KIX": [
+   "Kansai",
+   34.43,
+   135.23
+  ],
+  "HIJ": [
+   "Hiroshima",
+   34.44,
+   132.92
+  ],
+  "CTS": [
+   "New Chitose",
+   42.78,
+   141.69
+  ],
+  "KMQ": [
+   "Komatsu",
+   36.39,
+   136.41
+  ],
+  "HAN": [
+   "Noi Bai",
+   21.22,
+   105.81
+  ],
+  "DAD": [
+   "Da Nang",
+   16.04,
+   108.2
+  ],
+  "SGN": [
+   "Tan Son Nhat",
+   10.82,
+   106.66
+  ],
+  "HUI": [
+   "Phu Bai",
+   16.4,
+   107.7
+  ],
+  "PQC": [
+   "Phu Quoc",
+   10.17,
+   103.99
+  ]
+ },
+ "LEG_OPTS": {
+  "Tokyo|Kyoto": [
+   [
+    "Shinkansen (Nozomi)",
+    "train",
+    2.25,
+    0,
+    85,
+    5,
+    1,
+    "Every 10 minutes from Tokyo or Shinagawa; reserve seats for luggage space."
+   ],
+   [
+    "Night highway bus",
+    "bus",
+    8,
+    0,
+    30,
+    2,
+    0,
+    "Cheapest; you save a night in a hotel but sleep sitting up."
+   ],
+   [
+    "Flight HND → Itami, then train",
+    "plane",
+    3.5,
+    1,
+    90,
+    3,
+    0,
+    "Door to door it is slower than the Shinkansen."
+   ]
+  ],
+  "Tokyo|Osaka": [
+   [
+    "Shinkansen (Nozomi)",
+    "train",
+    2.5,
+    0,
+    90,
+    5,
+    1,
+    "To Shin-Osaka, then 5 minutes to Umeda."
+   ],
+   [
+    "Night highway bus",
+    "bus",
+    8.5,
+    0,
+    32,
+    2,
+    0,
+    ""
+   ],
+   [
+    "Flight HND → Itami",
+    "plane",
+    3.25,
+    0,
+    85,
+    3,
+    0,
+    "Including airport time."
+   ]
+  ],
+  "Tokyo|Hakone": [
+   [
+    "Odakyu Romancecar from Shinjuku",
+    "train",
+    1.5,
+    0,
+    17,
+    4,
+    1,
+    "Direct to Hakone-Yumoto; reserved seats."
+   ],
+   [
+    "Shinkansen to Odawara, then local train",
+    "train",
+    1.25,
+    1,
+    25,
+    4,
+    0,
+    ""
+   ],
+   [
+    "Highway bus from Shinjuku",
+    "bus",
+    2.25,
+    0,
+    15,
+    3,
+    0,
+    "Stops at the lake side of Hakone."
+   ]
+  ],
+  "Hakone|Kyoto": [
+   [
+    "Bus to Odawara, then Shinkansen",
+    "train",
+    3,
+    1,
+    75,
+    4,
+    1,
+    "Send big luggage ahead from Tokyo."
+   ],
+   [
+    "Romancecar to Shinjuku, then Shinkansen",
+    "train",
+    4,
+    2,
+    95,
+    4,
+    0,
+    ""
+   ]
+  ],
+  "Kyoto|Osaka": [
+   [
+    "JR Special Rapid",
+    "train",
+    0.5,
+    0,
+    4,
+    4,
+    1,
+    "Kyoto Station to Osaka (Umeda)."
+   ],
+   [
+    "Hankyu line",
+    "train",
+    0.75,
+    0,
+    3,
+    4,
+    0,
+    "From central Kyoto (Kawaramachi)."
+   ],
+   [
+    "Keihan line",
+    "train",
+    0.85,
+    0,
+    3,
+    4,
+    0,
+    "Good from Gion."
+   ]
+  ],
+  "Kyoto|Nara": [
+   [
+    "Kintetsu Limited Express",
+    "train",
+    0.6,
+    0,
+    8,
+    4,
+    1,
+    "To Kintetsu-Nara, closest to the park."
+   ],
+   [
+    "JR Nara line",
+    "train",
+    0.75,
+    0,
+    5,
+    3,
+    0,
+    ""
+   ]
+  ],
+  "Osaka|Nara": [
+   [
+    "Kintetsu line from Namba",
+    "train",
+    0.6,
+    0,
+    5,
+    4,
+    1,
+    ""
+   ],
+   [
+    "JR Yamatoji Rapid",
+    "train",
+    0.85,
+    0,
+    6,
+    3,
+    0,
+    ""
+   ]
+  ],
+  "Kyoto|Hiroshima": [
+   [
+    "Shinkansen",
+    "train",
+    1.75,
+    0,
+    80,
+    5,
+    1,
+    ""
+   ],
+   [
+    "Highway bus",
+    "bus",
+    6,
+    0,
+    35,
+    2,
+    0,
+    ""
+   ]
+  ],
+  "Osaka|Hiroshima": [
+   [
+    "Shinkansen from Shin-Osaka",
+    "train",
+    1.5,
+    0,
+    70,
+    5,
+    1,
+    ""
+   ],
+   [
+    "Highway bus",
+    "bus",
+    5,
+    0,
+    30,
+    2,
+    0,
+    ""
+   ]
+  ],
+  "Tokyo|Kanazawa": [
+   [
+    "Hokuriku Shinkansen",
+    "train",
+    2.75,
+    0,
+    95,
+    5,
+    1,
+    ""
+   ],
+   [
+    "Night bus",
+    "bus",
+    8,
+    0,
+    40,
+    2,
+    0,
+    ""
+   ]
+  ],
+  "Kanazawa|Kyoto": [
+   [
+    "Thunderbird and Shinkansen (change at Tsuruga)",
+    "train",
+    2.25,
+    1,
+    50,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Highway bus",
+    "bus",
+    4.5,
+    0,
+    30,
+    3,
+    0,
+    ""
+   ]
+  ],
+  "Tokyo|Sapporo": [
+   [
+    "Flight HND → New Chitose",
+    "plane",
+    3.5,
+    1,
+    80,
+    4,
+    1,
+    "Including the train to the airport and into Sapporo."
+   ],
+   [
+    "Shinkansen and limited express",
+    "train",
+    8,
+    2,
+    190,
+    4,
+    0,
+    "Scenic but long."
+   ]
+  ],
+  "Hanoi|Ha Long Bay": [
+   [
+    "Limousine shuttle bus",
+    "bus",
+    2.75,
+    0,
+    12,
+    4,
+    1,
+    "Hotel pick-up in the Old Quarter."
+   ],
+   [
+    "Private car",
+    "car",
+    2.5,
+    0,
+    60,
+    5,
+    0,
+    "Split between a group it costs little more."
+   ],
+   [
+    "Public bus",
+    "bus",
+    3.5,
+    0,
+    6,
+    2,
+    0,
+    ""
+   ]
+  ],
+  "Hanoi|Ninh Binh": [
+   [
+    "Limousine bus",
+    "bus",
+    2,
+    0,
+    8,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Train",
+    "train",
+    2.5,
+    0,
+    6,
+    3,
+    0,
+    "From Hanoi Station."
+   ],
+   [
+    "Private car",
+    "car",
+    2,
+    0,
+    40,
+    5,
+    0,
+    ""
+   ]
+  ],
+  "Hanoi|Sapa": [
+   [
+    "Sleeper bus",
+    "bus",
+    6,
+    0,
+    15,
+    3,
+    1,
+    ""
+   ],
+   [
+    "Night train to Lao Cai, then bus",
+    "train",
+    9,
+    1,
+    30,
+    4,
+    0,
+    "A real bed, but a transfer at dawn."
+   ]
+  ],
+  "Hanoi|Hue": [
+   [
+    "Flight",
+    "plane",
+    1.25,
+    0,
+    50,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Night train",
+    "train",
+    13,
+    0,
+    40,
+    3,
+    0,
+    "Sleeper berth; saves a night in a hotel."
+   ]
+  ],
+  "Hanoi|Da Nang": [
+   [
+    "Flight",
+    "plane",
+    1.3,
+    0,
+    50,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Night train",
+    "train",
+    16,
+    0,
+    45,
+    3,
+    0,
+    ""
+   ]
+  ],
+  "Hue|Da Nang": [
+   [
+    "Train over the Hai Van Pass",
+    "train",
+    2.5,
+    0,
+    6,
+    4,
+    1,
+    "One of the most scenic rides in Vietnam."
+   ],
+   [
+    "Private car via the pass",
+    "car",
+    2.5,
+    0,
+    45,
+    5,
+    0,
+    "Stops at viewpoints on the way."
+   ],
+   [
+    "Bus",
+    "bus",
+    3,
+    0,
+    5,
+    2,
+    0,
+    ""
+   ]
+  ],
+  "Hue|Hoi An": [
+   [
+    "Private car via the Hai Van Pass",
+    "car",
+    3,
+    0,
+    55,
+    5,
+    1,
+    ""
+   ],
+   [
+    "Train to Da Nang, then Grab",
+    "train",
+    3.25,
+    1,
+    18,
+    4,
+    0,
+    ""
+   ]
+  ],
+  "Da Nang|Hoi An": [
+   [
+    "Grab or taxi",
+    "car",
+    0.75,
+    0,
+    12,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Public bus",
+    "bus",
+    1,
+    0,
+    1,
+    2,
+    0,
+    ""
+   ]
+  ],
+  "Hoi An|Ho Chi Minh City": [
+   [
+    "Grab to Da Nang airport, then flight",
+    "plane",
+    2.5,
+    1,
+    55,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Night train from Da Nang",
+    "train",
+    17,
+    1,
+    50,
+    3,
+    0,
+    ""
+   ]
+  ],
+  "Da Nang|Ho Chi Minh City": [
+   [
+    "Flight",
+    "plane",
+    1.3,
+    0,
+    50,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Night train",
+    "train",
+    17,
+    0,
+    50,
+    3,
+    0,
+    ""
+   ]
+  ],
+  "Ho Chi Minh City|Phu Quoc": [
+   [
+    "Flight",
+    "plane",
+    1,
+    0,
+    40,
+    4,
+    1,
+    ""
+   ],
+   [
+    "Bus and ferry",
+    "bus",
+    9,
+    1,
+    20,
+    2,
+    0,
+    ""
+   ]
+  ]
+ },
+ "HEALTH_NOTES": {
+  "Japan": [
+   {
+    "t": "Up to a 1-month supply of prescription medicine needs no paperwork. For more, get a Yunyu Kakunin-sho import certificate before you leave.",
+    "src": "jp_med"
+   },
+   {
+    "t": "Medicines with pseudoephedrine (some cold and allergy remedies) or codeine are prohibited.",
+    "src": "jp_medqa"
+   },
+   {
+    "t": "Apply for the import certificate at least 2 weeks before you travel.",
+    "src": "jp_medtime"
+   }
+  ],
+  "Vietnam": [
+   {
+    "t": "Dengue fever is spread by mosquitoes in Vietnam. Use repellent and cover up, especially at dawn and dusk.",
+    "label": "ESTIMATED"
+   },
+   {
+    "t": "Carry medicines in their original packaging with a copy of the prescription.",
+    "label": "ESTIMATED"
+   }
+  ]
+ },
+ "PHRASES": null,
+ "GUIDE": {
+  "Japan": {
+   "arrive": [
+    {
+     "t": "Before you fly, fill in Visit Japan Web (the official, free website) to get a QR code for immigration and customs. There is no official app; ignore look-alikes.",
+     "src": "vjw"
+    },
+    {
+     "t": "At Haneda, Narita and Kansai, kiosks scan your QR code and passport together.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Get an IC card (Suica or PASMO) or add one to your phone: it pays for trains, buses and many shops.",
+     "src": "jp_money"
+    },
+    {
+     "t": "Take some cash out at a convenience-store ATM; most accept foreign cards.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Keep your passport on you for tax-free shopping; Visit Japan Web also handles the tax-free step.",
+     "src": "vjw"
+    }
+   ],
+   "around": [
+    {
+     "t": "Trains are the backbone: Shinkansen between cities, metro and JR lines inside them.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Big luggage: send it ahead to your next hotel with a luggage-forwarding service (takkyubin) from your hotel desk or a convenience store.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Google Maps gives accurate train times, platforms and fares.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "money": [
+    {
+     "t": "Most places take cards, but carry some cash for small restaurants, shrines and rural buses.",
+     "src": "jp_cash"
+    },
+    {
+     "t": "Tipping is not practised.",
+     "src": "jp_money"
+    }
+   ],
+   "connect": [
+    {
+     "t": "An eSIM is the simplest; pocket Wi-Fi routers can be rented at airports for groups.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "manners": [
+    {
+     "t": "Take shoes off where there is a step up at the entrance or slippers are laid out.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Keep quiet on trains and don’t take phone calls on board.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Bins are rare: carry your rubbish back to your hotel.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "At an onsen, wash before getting in. Some refuse visible tattoos; check first.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "safety": [
+    {
+     "t": "Crime is low. The bigger risks are earthquakes and typhoons: install the Japan Tourism Agency’s “Safety tips” app for alerts in English.",
+     "label": "ESTIMATED"
+    }
+   ]
+  },
+  "Vietnam": {
+   "arrive": [
+    {
+     "t": "Carry your printed e-visa approval (if you need one) and your first hotel’s address for the immigration desk.",
+     "src": "vn_docs"
+    },
+    {
+     "t": "Buy a local SIM or set up an eSIM in arrivals; it’s needed for Grab.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Take out some dong at an airport ATM; expect a fee for each withdrawal.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Book your ride into town on Grab, where the fare is fixed before you get in.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "around": [
+    {
+     "t": "Grab (cars and motorbikes) is the easiest way around cities, with the price shown first.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Between cities: domestic flights for long distances, trains for scenery (Hue to Da Nang over the Hai Van Pass), sleeper buses to save money.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Cross streets slowly and steadily; motorbikes flow around you. Don’t run.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "money": [
+    {
+     "t": "Cash (dong) is still common at markets and street food; cards work in most hotels and malls.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Prices have many zeros: 100,000 ₫ is about €3.40. Check notes twice; 20,000 and 500,000 look similar.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "connect": [
+    {
+     "t": "Local SIMs are cheap and fast; an eSIM avoids queues.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "manners": [
+    {
+     "t": "Cover shoulders and knees at temples and pagodas, and take shoes off where others do.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Bargain politely at markets, not in shops with marked prices.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Ask before photographing people, especially in villages.",
+     "label": "ESTIMATED"
+    }
+   ],
+   "safety": [
+    {
+     "t": "In big cities, keep your phone and bag away from the roadside: snatching from motorbikes happens.",
+     "label": "ESTIMATED"
+    },
+    {
+     "t": "Only apply for the e-visa on the official portal; look-alike sites charge more.",
+     "src": "vn_scam"
+    }
+   ]
+  }
+ }
+}

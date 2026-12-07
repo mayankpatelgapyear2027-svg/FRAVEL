@@ -1,0 +1,188 @@
+{
+ "ecb": {
+  "dest": "any",
+  "label": "European Central Bank reference rates (1 Dec 2026)",
+  "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "checked": "2026-12-03"
+ },
+ "jp_ex": {
+  "dest": "Japan",
+  "label": "MOFA Japan: visa exemption (short-term stay)",
+  "url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+  "checked": "2026-12-03"
+ },
+ "jp_in": {
+  "dest": "Japan",
+  "label": "Consulate-General of Japan in Mumbai: visa fees",
+  "url": "https://www.mumbai.in.emb-japan.go.jp/itpr_en/visa_information.html",
+  "checked": "2026-12-03"
+ },
+ "jp_pass": {
+  "dest": "Japan",
+  "label": "Embassy of Japan (Seattle): traveling to Japan quick facts",
+  "url": "https://www.seattle.us.emb-japan.go.jp/itpr_en/TravelingJapanQuickFacts.html",
+  "checked": "2026-12-03"
+ },
+ "jp_power": {
+  "dest": "Japan",
+  "label": "Embassy of Japan in Singapore: electricity",
+  "url": "https://www.sg.emb-japan.go.jp/itpr_en/japaninfo_electricity.html",
+  "checked": "2026-12-03"
+ },
+ "jp_money": {
+  "dest": "Japan",
+  "label": "GO TOKYO (official Tokyo guide): money",
+  "url": "https://www.gotokyo.org/en/plan/money-in-tokyo/index.html",
+  "checked": "2026-12-03"
+ },
+ "jp_cash": {
+  "dest": "Japan",
+  "label": "JNTO: customs and etiquette",
+  "url": "https://www.japan.travel/en/responsible-travel-guide/japanese-customs-and-etiquette/",
+  "checked": "2026-12-03"
+ },
+ "jp_sos": {
+  "dest": "Japan",
+  "label": "JNTO Japan Visitor Hotline",
+  "url": "https://www.japan.travel/en/plan/hotline/",
+  "checked": "2026-12-03"
+ },
+ "kyototax": {
+  "dest": "Japan",
+  "label": "SoraNews24: Kyoto accommodation tax",
+  "url": "https://soranews24.com/2026/03/03/kyoto-raises-hotel-accommodation-tax-to-fight-overtourism-travelers-could-pay-up-to-10-times-more/",
+  "checked": "2026-12-03"
+ },
+ "vn_portal": {
+  "dest": "Vietnam",
+  "label": "Official Vietnam e-visa portal",
+  "url": "https://evisa.gov.vn/",
+  "checked": "2026-12-03"
+ },
+ "vn_fee": {
+  "dest": "Vietnam",
+  "label": "Vietcetera: Vietnam visa guide 2026",
+  "url": "https://vietcetera.com/en/vietnam-visa-immigration-master-guide-2026-comprehensive-legal-practical-framework",
+  "checked": "2026-12-03"
+ },
+ "vn_proc": {
+  "dest": "Vietnam",
+  "label": "Vietnam Briefing: e-visa guide",
+  "url": "https://www.vietnam-briefing.com/news/vietnam-visa-application.html",
+  "checked": "2026-12-03"
+ },
+ "vn_docs": {
+  "dest": "Vietnam",
+  "label": "Vietnam National Authority of Tourism: entry requirements",
+  "url": "https://vietnam.travel/index.php/plan-your-trip/visa-requirements",
+  "checked": "2026-12-03"
+ },
+ "vn_fcdo": {
+  "dest": "Vietnam",
+  "label": "UK FCDO: Vietnam entry requirements",
+  "url": "https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements",
+  "checked": "2026-12-03"
+ },
+ "vn_ex45": {
+  "dest": "Vietnam",
+  "label": "Ministry of Foreign Affairs of Viet Nam: visa exemption list",
+  "url": "https://mofa.gov.vn/tin-chi-tiet/chi-tiet/viet-nam-39-s-visa-exemption-list-57163-596.html",
+  "checked": "2026-12-03"
+ },
+ "vn_ex229": {
+  "dest": "Vietnam",
+  "label": "Tuoi Tre: 45-day waivers for 12 more countries",
+  "url": "https://news.tuoitre.vn/vietnam-grants-45-day-visa-waivers-to-citizens-of-12-countries-starting-august-15-103250811165513466.htm",
+  "checked": "2026-12-03"
+ },
+ "vn_embassy": {
+  "dest": "Vietnam",
+  "label": "Embassy of Vietnam in India: e-visa FAQ",
+  "url": "https://vietnamembassydelhi.in/e-visa-application/",
+  "checked": "2026-12-03"
+ },
+ "vn_scam": {
+  "dest": "Vietnam",
+  "label": "Vietnam Tourism: official portals and scams",
+  "url": "https://www.vietnamtourism.com/en/which-website-is-legit-for-a-vietnam-visa-the-complete-2026-guide-to-official-portals-scams-and-safe-alternatives",
+  "checked": "2026-12-03"
+ },
+ "vn_pay": {
+  "dest": "Vietnam",
+  "label": "Traveller reports (Expat.com forum)",
+  "url": "https://www.expat.com/en/forum/asia/vietnam/1007208-failed-payment.html",
+  "checked": "2026-12-03"
+ },
+ "vn_sos": {
+  "dest": "Vietnam",
+  "label": "UK FCDO: Vietnam, getting help",
+  "url": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help",
+  "checked": "2026-12-03"
+ },
+ "fcdo_solo": {
+  "dest": "any",
+  "label": "UK FCDO: solo and independent travel",
+  "url": "https://www.gov.uk/guidance/solo-and-independent-travel",
+  "checked": "2026-12-03"
+ },
+ "fcdo_check": {
+  "dest": "any",
+  "label": "UK FCDO: foreign travel checklist",
+  "url": "https://www.gov.uk/foreign-travel-checklist",
+  "checked": "2026-12-03"
+ },
+ "experian": {
+  "dest": "any",
+  "label": "Experian survey on group travel costs (June 2025)",
+  "url": "https://www.experian.com/blogs/ask-experian/survey-financial-stress-of-traveling-with-friends/",
+  "checked": "2026-12-03"
+ },
+ "hostelworld": {
+  "dest": "any",
+  "label": "Hostelworld: 2026 State of Solo Travel",
+  "url": "https://www.hostelworld.com/state-of-solo-travel",
+  "checked": "2026-12-03"
+ },
+ "jp_visa": {
+  "dest": "Japan",
+  "label": "MOFA Japan: visa information (incl. JAPAN eVISA)",
+  "url": "https://www.mofa.go.jp/j_info/visit/visa/",
+  "checked": "2026-12-03"
+ },
+ "jp_med": {
+  "dest": "Japan",
+  "label": "MHLW Japan: bringing medicines for personal use",
+  "url": "https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html",
+  "checked": "2026-12-03"
+ },
+ "jp_medqa": {
+  "dest": "Japan",
+  "label": "Embassy of Japan (Miami): bringing medication",
+  "url": "https://www.miami.us.emb-japan.go.jp/itpr_en/medication.html",
+  "checked": "2026-12-03"
+ },
+ "jp_medtime": {
+  "dest": "Japan",
+  "label": "Embassy of Japan in the USA: Yunyu Kakunin-sho timing",
+  "url": "https://www.us.emb-japan.go.jp/itpr_en/bringing-medications-to-japan.html",
+  "checked": "2026-12-03"
+ },
+ "vn_bilat": {
+  "dest": "Vietnam",
+  "label": "Vietnam Tourism: bilateral and unilateral exemptions",
+  "url": "https://www.vietnamtourism.com/en/bilateral-vs-unilateral-visa-exemption-in-vietnam-country",
+  "checked": "2026-12-03"
+ },
+ "vjw": {
+  "dest": "Japan",
+  "label": "Digital Agency (Japan): Visit Japan Web",
+  "url": "https://www.digital.go.jp/en/services/visit_japan_web-en/",
+  "checked": "2026-12-03"
+ },
+ "jrpass": {
+  "dest": "Japan",
+  "label": "JR Group: Japan Rail Pass price changes (9 Apr 2026)",
+  "url": "https://global.jr-central.co.jp/en/news/_pdf/2026/0001.pdf",
+  "checked": "2026-12-03"
+ }
+}
