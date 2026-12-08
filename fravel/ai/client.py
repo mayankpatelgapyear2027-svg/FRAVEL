@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from fravel import config
+from fravel.core.text import clip
 
 SYSTEM = ("You suggest things to do for a travel planning app. Reply with JSON only: a list of objects with keys "
           "name (short), minutes (integer), note (one plain sentence), indoor (true/false). Suggest real, well-known places only. "
@@ -44,14 +45,17 @@ def parse_ideas(text: str) -> list[dict[str, Any]]:
             minutes = max(30, min(300, int(r.get("minutes", 90))))
         except (TypeError, ValueError):
             minutes = 90
-        out.append({"name": str(r["name"]).strip()[:80], "minutes": minutes, "note": str(r.get("note", "")).strip()[:200], "indoor": bool(r.get("indoor"))})
+        out.append({"name": clip(str(r["name"]).strip(), 80), "minutes": minutes, "note": clip(str(r.get("note", "")).strip(), 200), "indoor": bool(r.get("indoor"))})
     return out[:6]
+
+
+TIMEOUT_S = 20.0  # never leave a spinner running on station Wi-Fi
 
 
 def ask(prompt: str) -> list[dict[str, Any]]:
     import anthropic
 
     client = anthropic.Anthropic(api_key=config.anthropic_key())
-    msg = client.messages.create(model=config.MODEL, max_tokens=600, system=SYSTEM, messages=[{"role": "user", "content": prompt}])
+    msg = client.messages.create(model=config.MODEL, max_tokens=600, system=SYSTEM, messages=[{"role": "user", "content": prompt}], timeout=TIMEOUT_S)
     text = "".join(getattr(blk, "text", "") for blk in msg.content)
     return parse_ideas(text)

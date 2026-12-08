@@ -140,6 +140,14 @@ def offline_html(b: TripBundle, locale: str = "en") -> str:
             f"<p>Offline copy made {date.today().isoformat()}. Check the app for changes when you are online.</p>{''.join(parts)}</body></html>")
 
 
+def offline_text(b: TripBundle, locale: str = "en") -> str:
+    """The offline pack as plain text, for copying where downloads don't work (LINE, Instagram…)."""
+    out = [b.trip.name, f"Offline copy made {date.today().isoformat()}. Check the app for changes when you are online."]
+    for h, lines in _offline_sections(b, locale):
+        out += ["", h] + [f"- {x}" for x in lines if x]
+    return "\n".join(out)
+
+
 def offline_pdf(b: TripBundle, locale: str = "en") -> bytes:
     """The same offline pack as a PDF (reportlab)."""
     from reportlab.lib.pagesizes import A4

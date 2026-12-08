@@ -156,4 +156,26 @@ table.t td.num,table.t th.num{text-align:end;white-space:nowrap}
 .q-dialog__inner>div{border-radius:18px!important}
 .q-drawer{background:var(--bg)!important}
 [dir=rtl] .tl-time{text-align:start}
+
+/* ---- edge cases (build prompt v2.1 §15): long text, tiny screens, landscape, big text ---- */
+main.page{overflow-wrap:break-word}
+.q-dialog .q-select{min-width:140px}.q-dialog .q-field__label{overflow:visible}
+#main>.pk:first-child{margin:0 0 14px}
+h1,h2,h3,.tl-body b,.opt b,.place,.soft b,td,.chip{overflow-wrap:anywhere}
+.chip{max-width:100%}
+.q-field__messages,.q-field__bottom{font-size:.8rem}
+@media(max-width:420px){.q-btn.fb{white-space:normal}.q-btn .q-btn__content{text-align:center}.chip{white-space:normal}}
+@media(max-width:300px){.tabb span{display:none}.tabb{min-height:52px}.page{padding-inline:12px!important}.card{padding:12px}}
+@media(orientation:landscape) and (max-height:500px){.tabb span{display:none}.tabb{min-height:44px;padding:2px 0}.top{position:static!important}}
 """
+
+
+def _to_rem(css: str) -> str:
+    """Text sizes in rem, so a phone's or browser's larger-text setting works (tested at 200%)."""
+    import re
+
+    css = re.sub(r"(font-size:|--fs:)(\d+(?:\.\d+)?)px", lambda m: f"{m[1]}{float(m[2]) / 16:g}rem", css)
+    return re.sub(r"(font:\s*(?:\d{3}\s+)?)(\d+(?:\.\d+)?)px", lambda m: f"{m[1]}{float(m[2]) / 16:g}rem", css)
+
+
+CSS = _to_rem(CSS)

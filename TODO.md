@@ -7,3 +7,7 @@
 - [ ] **More destinations** (each needs official sources checked for entry rules, emergency numbers and transport). Add a JSON file under `fravel/data/destinations/`; the validator enforces sources.
 - [ ] **mypy --strict.** `mypy fravel` passes with the project settings; `--strict` would also need return types on every UI callback.
 - [ ] **Production hardening:** HTTPS, a real `FRAVEL_STORAGE_SECRET`, backups of the SQLite file, and rate limiting on share-link lookups.
+- [ ] **Build segments S1–S3 of the trust, money and privacy build prompt** (place checker using `core/names`, refundability and money at risk, consent for needs). v1.2 added only the mobile edge cases that apply to the current app.
+- [ ] **Test on real phones:** iPhone Safari, Android Chrome, inside LINE and Instagram, VoiceOver and TalkBack, a real Japanese keyboard.
+- [ ] **Spanish review** of the new messages by a native speaker.
+

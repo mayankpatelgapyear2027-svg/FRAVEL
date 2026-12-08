@@ -8,6 +8,8 @@ from typing import Any
 from nicegui import ui
 
 from fravel import i18n
+from fravel.core.client_env import in_app_browser
+from fravel.core.money_input import AmountResult, amount_message, minor_units, parse_amount, to_major
 from fravel.data_loader import ref
 from fravel.ui import state
 from fravel.ui.icons import icon
@@ -126,10 +128,74 @@ def shell(active: str = "", trip_id: str | None = None, title: str = "") -> ui.e
                 if tab:
                     cur = ' aria-current="page"' if active == key else ""
                     label = state.tr({"nav.papers": "tab.papers", "nav.plan": "tab.plan"}.get(key, key))
-                    html(f'<a class="tabb" href="/trip/{e(trip_id)}{suffix}"{cur}>{icon(ico, 24)}<span>{e(label)}</span></a>')
+                    html(f'<a class="tabb" href="/trip/{e(trip_id)}{suffix}"{cur} aria-label="{e(label)}">{icon(ico, 24)}<span>{e(label)}</span></a>')
             cur = ' aria-current="page"' if active in ("nav.route", "nav.stays", "nav.group", "nav.guide", "nav.after") else ""
-            html(f'<a class="tabb" href="/trip/{e(trip_id)}/more"{cur}>{icon("more", 24)}<span>{e(state.tr("nav.more"))}</span></a>')
-    return ui.element("main").classes("page").props('id=main')
+            html(f'<a class="tabb" href="/trip/{e(trip_id)}/more"{cur} aria-label="{e(state.tr("nav.more"))}">{icon("more", 24)}<span>{e(state.tr("nav.more"))}</span></a>')
+    main = ui.element("main").classes("page").props('id=main')
+    with main:
+        in_app_notice()
+    return main
+
+
+def amount_input(label: str, value: float | None, currency: Callable[[], str], el_id: str = "") -> tuple[ui.input, Callable[[], AmountResult]]:
+    """A price field that understands any keyboard: ４８，０００ · 48,000円 · 4.8万 · €12.50. Shows "= ¥48,000" while typing."""
+    def err(v: Any) -> str | None:
+        if not v:
+            return None
+        r = parse_amount(v, currency())
+        return None if r.ok else amount_message(r.error, currency())
+
+    start = "" if not value else (f"{value:.0f}" if float(value).is_integer() else f"{value:g}")
+    inp = ui.input(label, value=start, validation=err).props(f"outlined inputmode=decimal autocomplete=off{' id=' + el_id if el_id else ''}")
+
+    def preview(_: Any = None) -> None:
+        r = parse_amount(inp.value, currency())
+        d = minor_units(currency())
+        hint = f"= {to_major(r.minor, currency()):,.{d}f} {currency()}" if (inp.value and r.ok) else ""
+        inp.props(f'hint="{escape(hint)}"')
+    inp.on_value_change(preview)
+    preview()
+    return inp, lambda: parse_amount(inp.value, currency())
+
+
+def confirm(title: str, text: str, yes: str, no: str, on_yes: Callable[[], Any]) -> None:
+    """Ask before something unusual. The safe answer is the default button."""
+    with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,400px)"):
+        html(f"<h3>{e(title)}</h3><p>{e(text)}</p>")
+        with ui.element("div").classes("row"):
+            btn(yes, lambda: (dlg.close(), on_yes()), "ghost")
+            btn(no, dlg.close, "pri").props("autofocus")
+    dlg.open()
+
+
+def user_agent() -> str:
+    try:
+        req = ui.context.client.request
+        return req.headers.get("user-agent", "") if req is not None else ""
+    except Exception:  # no request (tests, background tasks)
+        return ""
+
+
+def copy_text_button(label: str, text_fn: Callable[[], str]) -> ui.button:
+    """Opens the text in a box with a Copy button. Works where downloads don't (in-app browsers)."""
+    def open_box() -> None:
+        txt = text_fn()
+        with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(94vw,560px)"):
+            html("<h3>Copy this</h3><p class='mut fs-s'>Tap Copy, or press and hold in the box to copy.</p>")
+            ui.textarea(value=txt).props("outlined readonly autogrow input-style='max-height:50vh'").classes("w-full").style("width:100%")
+            with ui.element("div").classes("row"):
+                btn("Copy", lambda: (ui.clipboard.write(txt), ui.notify("Copied. Paste it wherever you need it.")), "pri")
+                btn("Close", dlg.close, "link")
+        dlg.open()
+    return btn(label, open_box, "ghost")
+
+
+def in_app_notice() -> None:
+    """LINE, Instagram and similar apps block downloads and pop-ups without saying so: tell people."""
+    who = in_app_browser(user_agent())
+    if who.in_app:
+        html(f"<div class='pk sec' role='status'>You're inside {e(who.name or 'an app')}. Links and downloads work best in Safari or Chrome: "
+             "open this page in your browser from the app's menu. You can also copy the offline pack as text.</div>")
 
 
 def not_found() -> None:

@@ -11,8 +11,9 @@ from fravel import db
 from fravel.core import budget
 from fravel.core.dates import day_count, day_date, end_date, fmt, parse
 from fravel.core.entry import PASSPORTS, apply_by, entry_rule, latest_safe, passport_check
-from fravel.core.export import offline_html, offline_pdf, to_ics, to_json
+from fravel.core.export import offline_html, offline_pdf, offline_text, to_ics, to_json
 from fravel.core.legs import apply_leg
+from fravel.core.money_input import amount_message, parse_amount, to_major
 from fravel.core.plan import build_days
 from fravel.core.settle import balances, settle, settle_text
 from fravel.core.tasks import my_tasks, set_done, set_owner, timeline
@@ -20,7 +21,7 @@ from fravel.core.trust import stale_sources
 from fravel.data_loader import ref
 from fravel.models import Decision, Expense, Traveller, Vote, now
 from fravel.ui import state
-from fravel.ui.components import btn, e, fact_html, html, kv, money, section, shell, toggle_chip, trust_chip
+from fravel.ui.components import amount_input, btn, confirm, copy_text_button, e, fact_html, html, kv, money, section, shell, toggle_chip, trust_chip
 from fravel.ui.pages.common import load, save, today, watch
 
 VISA_STATUS = {"not_started": "Not started", "applied": "Applied", "approved": "Approved", "not_needed": "Not needed", "problem": "Problem"}
@@ -151,6 +152,21 @@ def money_page(tid: str) -> None:
         save(b)
         body.refresh()
 
+    def set_limit_text(v: str | None) -> None:
+        """Typed text → limit. Empty clears it; anything unreadable is left alone (the field shows why)."""
+        if not (v or "").strip():
+            return set_limit(None)
+        r = parse_amount(v, "EUR")
+        if r.ok and to_major(r.minor, "EUR") != b.trip.max_pp_eur:
+            set_limit(to_major(r.minor, "EUR"))
+
+    def set_agency_text(v: str | None) -> None:
+        if not (v or "").strip():
+            return set_agency(None) if b.trip.agency_pp_eur else None
+        r = parse_amount(v, "EUR")
+        if r.ok and to_major(r.minor, "EUR") != b.trip.agency_pp_eur:
+            set_agency(to_major(r.minor, "EUR"))
+
     def toggle_extra(xid: str) -> None:
         cur = set(json.loads(b.trip.extras or "[]"))
         cur.symmetric_difference_update({xid})
@@ -176,7 +192,8 @@ def money_page(tid: str) -> None:
             html("<h3>Log a cost</h3>")
             ui.input("What").bind_value(f, "what").props("outlined maxlength=60 autofocus id=exp-what")
             with ui.element("div").classes("row"):
-                ui.number("Amount", min=0).bind_value(f, "amount").props("outlined id=exp-amount").style("flex:1")
+                amt_in, amt = amount_input("Amount", None, lambda: f["currency"], "exp-amount")
+                amt_in.style("flex:1")
                 ui.select(sorted({local, "EUR", *CURRENCIES}), label="Currency").bind_value(f, "currency").props("outlined").style("width:110px")
             ui.select(dict(budget.CATEGORIES), label="Category").bind_value(f, "category").props("outlined")
             if b.trip.is_group:
@@ -185,18 +202,28 @@ def money_page(tid: str) -> None:
             ui.input("Date").bind_value(f, "date").props("outlined type=date")
 
             def ok() -> None:
-                if not (f["what"] or "").strip() or not f["amount"] or float(f["amount"]) <= 0:
-                    ui.notify("Add what it was and an amount above 0.", type="warning")
+                r = amt()
+                if not (f["what"] or "").strip():
+                    ui.notify("Say what it was, like “Ramen lunch”.", type="warning")
+                    return
+                if not r.ok:
+                    ui.notify(amount_message(r.error, f["currency"]), type="warning")
                     return
                 if not f["split"]:
                     ui.notify("Choose at least one person to split with.", type="warning")
                     return
-                b.expenses.append(Expense(trip_id=b.trip.id, what=f["what"].strip(), amount=float(f["amount"]), currency=f["currency"], category=f["category"],
-                                          paid_by=f["paid_by"], split_between=",".join(f["split"]), spent_on=parse(f["date"])))
-                save(b, f'Logged {f["what"].strip()}')
-                db.log_event("expense_added", tid)
-                dlg.close()
-                body.refresh()
+
+                def add() -> None:
+                    b.expenses.append(Expense(trip_id=b.trip.id, what=f["what"].strip(), amount=to_major(r.minor, f["currency"]), currency=f["currency"], category=f["category"],
+                                              paid_by=f["paid_by"], split_between=",".join(f["split"]), spent_on=parse(f["date"])))
+                    save(b, f'Logged {f["what"].strip()}')
+                    db.log_event("expense_added", tid)
+                    dlg.close()
+                    body.refresh()
+                if r.big:
+                    confirm("Check the amount", f"That's {to_major(r.minor, f['currency']):,.0f} {f['currency']}. Is that right?", "Yes, add it", "Fix it", add)
+                else:
+                    add()
             with ui.element("div").classes("row"):
                 btn("Save", ok, "ink").props("id=exp-save")
                 btn("Cancel", dlg.close, "link")
@@ -222,13 +249,14 @@ def money_page(tid: str) -> None:
         with ui.element("div").classes("grid2 sec"):
             with ui.element("div").classes("card"):
                 html("<h3>Your limit</h3>")
-                ui.number("Most you want to spend per person (€)", value=b.trip.max_pp_eur, min=0, step=50, on_change=lambda v: set_limit(v.value)).props("outlined debounce=600 id=limit")
+                lim_in, lim = amount_input("Most you want to spend per person (€)", b.trip.max_pp_eur, lambda: "EUR", "limit")
+                lim_in.props("debounce=600").on("blur", lambda: set_limit_text(lim_in.value))
                 lc = budget.limit_check(b)
                 if lc:
                     html(f"<div class='{'warnbox' if lc.over else 'pk'}'>" + (f"Over by <b>{money(lc.diff_pp)}</b> per person." if lc.over else f"<b>{money(-lc.diff_pp)}</b> to spare per person.") + "</div>")
                 html(kv([(state.tr("t.confirmed"), money(budget.confirmed(b))), (state.tr("t.topay"), money(budget.still_to_pay(b)))]))
-                ui.number("A package tour would cost (€ per person, optional)", value=b.trip.agency_pp_eur, min=0, step=50,
-                          on_change=lambda v: set_agency(v.value)).props("outlined debounce=600")
+                ag_in, _ = amount_input("A package tour would cost (€ per person, optional)", b.trip.agency_pp_eur, lambda: "EUR")
+                ag_in.on("blur", lambda: set_agency_text(ag_in.value))
                 if b.trip.agency_pp_eur:
                     diff = b.trip.agency_pp_eur - p.pp
                     html(f"<p class='fs-s'>Planning it yourselves {'saves' if diff >= 0 else 'costs'} about <b>{money(abs(diff))}</b> per person compared with the package.</p>")
@@ -528,6 +556,7 @@ def guide_page(tid: str) -> None:
             btn("Web page (.html)", lambda: (db.log_event("offline_pack", tid), ui.download.content(offline_html(b, state.loc()).encode(), "fravel-offline.html")), "ghost")
             btn("Calendar (.ics)", lambda: ui.download.content(to_ics(b), "fravel-trip.ics"), "ghost")
             btn("Trip file (.json)", lambda: (db.log_event("exported", tid), ui.download.content(to_json(b).encode(), "fravel-trip.json")), "ghost").props("id=dl-json")
+            copy_text_button("Copy as text", lambda: offline_text(b, state.loc())).props("id=copy-text")
         if not d:
             html(f"<div class='card sec'><p>We don't have a checked guide for {e(b.trip.destination)} yet. Rules and tips are marked <span class='chip N'>Check</span>: "
                  "use the government's official travel advice.</p></div>")

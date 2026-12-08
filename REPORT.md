@@ -48,6 +48,16 @@ FRAVEL runs as a single Python app (`python -m fravel.app`), with these results:
 - Removing a traveller silently deleted costs they paid; now it asks you to change those costs first.
 - A deleted trip opened by share link could crash the join page.
 
+## v1.2 · mobile edge cases (8 Dec 2026)
+Ported from the prototype (build prompt v2.1 §15) and tested here:
+- **Prices from any keyboard** on Log a cost, Booked a stay, Your limit and Package price: `parse_amount`, live "= 48,000 JPY" preview, errors under the field, confirm for very large amounts.
+- **Japanese and romaji names:** AI ideas already in your plan are left out, across 清水寺 / Kiyomizu-dera / きよみずでら spellings.
+- **LINE / Instagram:** a notice names the app; the Guide has "Copy as text" for the offline pack.
+- **Small screens and big text:** no sideways scroll at 280 px, 320 px, landscape or 200% text.
+- **AI ideas:** 20-second timeout with "Try again".
+- **Back button:** confirmed working (each screen already has its own address).
+- Tests: 71 new unit tests (`tests/unit/test_edge_cases.py`) and 7 new browser tests (`tests/e2e/test_mobile_edges.py`). Fixed a flaky existing test (`test_change_time_in_place` tapped while the row was still opening; it failed 2 of 4 runs before v1.2).
+
 ## Known limits
 
 See TODO.md. The main ones:

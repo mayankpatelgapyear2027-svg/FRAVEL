@@ -36,6 +36,10 @@ ruff check fravel tests tools && mypy fravel
 
 For the e2e tests, run `playwright install chromium` once, or point `FRAVEL_CHROME` to an installed Chrome.
 
+## Phones and Japanese keyboards
+Prices accept full-width digits, commas, ¥/円 and 万 (type "4.8万" for ¥48,000). Text follows your phone's text-size setting.
+Opened inside LINE or Instagram? The app says so, and the Guide's "Copy as text" works where downloads don't.
+
 ## What's where
 
 ```

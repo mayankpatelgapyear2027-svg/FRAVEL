@@ -1,70 +1,13 @@
 """Six end-to-end flows, each at desktop (1280) and phone (390) width. Run: pytest -m e2e"""
 from __future__ import annotations
 
-import os
 import re
-import socket
-import subprocess
-import sys
-import time
-from pathlib import Path
 
 import pytest
+from conftest import demo
 
-pw = pytest.importorskip("playwright.sync_api")
+pytest.importorskip("playwright.sync_api")
 pytestmark = pytest.mark.e2e
-CHROME = os.environ.get("FRAVEL_CHROME", "/usr/bin/google-chrome")
-WIDTHS = [1280, 390]
-
-
-@pytest.fixture(scope="session")
-def server(tmp_path_factory):
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    db = tmp_path_factory.mktemp("db") / "e2e.db"
-    env = {**{k: v for k, v in os.environ.items() if not k.startswith(("PYTEST", "NICEGUI"))}, "FRAVEL_DB": str(db), "FRAVEL_PORT": str(port), "ANTHROPIC_API_KEY": ""}
-    proc = subprocess.Popen([sys.executable, "-m", "fravel.app"], env=env, cwd=Path(__file__).resolve().parents[2],
-                            stdout=open(db.with_suffix(".log"), "w"), stderr=subprocess.STDOUT)
-    url = f"http://127.0.0.1:{port}"
-    import urllib.request
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    for _ in range(160):
-        try:
-            opener.open(url + "/privacy", timeout=2)
-            break
-        except OSError:
-            time.sleep(0.25)
-    else:
-        raise RuntimeError(db.with_suffix(".log").read_text()[-2000:])
-    yield url
-    proc.terminate()
-    proc.wait(10)
-
-
-@pytest.fixture(scope="session")
-def browser():
-    with pw.sync_playwright() as p:
-        kw = {"executable_path": CHROME} if Path(CHROME).exists() else {}
-        b = p.chromium.launch(args=["--no-sandbox"], **kw)
-        yield b
-        b.close()
-
-
-@pytest.fixture(params=WIDTHS, ids=["desktop", "phone"])
-def page(request, browser):
-    ctx = browser.new_context(viewport={"width": request.param, "height": 860})
-    pg = ctx.new_page()
-    pg.set_default_timeout(10000)
-    yield pg
-    ctx.close()
-
-
-def demo(page, server) -> str:
-    page.goto(server + "/")
-    page.click("#demo")
-    page.wait_for_url(re.compile(r".*/trip/[0-9a-f]+$"))
-    return page.url.rsplit("/", 1)[1]
 
 
 def test_wizard_creates_trip(page, server):
@@ -156,8 +99,12 @@ def test_change_time_in_place(page, server):
     page.goto(f"{server}/trip/{tid}/plan?day=1")
     page.wait_for_timeout(500)
     page.locator(".q-expansion-item").last.click()
-    page.get_by_role("button", name="Change time").last.click()
+    change = page.get_by_role("button", name="Change time").last
+    change.wait_for(state="visible")
+    page.wait_for_timeout(400)  # let the row finish opening: tapping mid-animation missed the button (flaky before v1.2 too)
+    change.click()
     dlg = page.get_by_role("dialog")
+    dlg.get_by_label("Start").wait_for(state="visible")
     dlg.get_by_label("Start").fill("21:30")
     page.click("#save-time")
     page.wait_for_timeout(800)

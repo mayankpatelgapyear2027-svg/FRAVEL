@@ -11,13 +11,14 @@ from fravel.ai import ideas
 from fravel.core import budget
 from fravel.core.dates import day_count, day_date, duration_text, end_date, fmt, stop_start_index
 from fravel.core.legs import apply_leg, chosen_index, hours_text, jr_pass_check, leg_options, sorted_options
+from fravel.core.money_input import amount_message, to_major
 from fravel.core.phase import days_to_go, phase, today_view
 from fravel.core.plan import apply_swap, diet_fit, item_minutes, overlaps, pace_warnings, plan_b, set_time, swap_alternatives
 from fravel.core.tasks import next_task, readiness, set_done
 from fravel.data_loader import ref
 from fravel.models import Item
 from fravel.ui import state
-from fravel.ui.components import btn, e, html, kv, money, progress, section, shell, toggle_chip, trust_chip
+from fravel.ui.components import amount_input, btn, confirm, e, html, kv, money, progress, section, shell, toggle_chip, trust_chip
 from fravel.ui.icons import MODE_ICON, icon
 from fravel.ui.illustrations import HERO
 from fravel.ui.pages.common import day_label, load, save, today, watch
@@ -464,14 +465,20 @@ def stays_page(tid: str) -> None:
         with ui.dialog() as dlg, ui.card().classes("card").style("min-width:min(92vw,440px)"):
             html(f"<h3>Booked in {e(city)}?</h3><p class='mut fs-s'>Type what the booking says, so the group sees it's done. We never ask for card details.</p>")
             ui.input("Where you're staying (optional)").bind_value(f, "name").props("outlined maxlength=80")
-            ui.number("Total price for the group (€)", min=0, step=10).bind_value(f, "price").props("outlined")
+            _, price = amount_input("Total price for the group (€)", f["price"], lambda: "EUR", "stay-price")
             ui.input("Booking reference (optional)").bind_value(f, "ref").props("outlined maxlength=40")
 
             def ok() -> None:
-                if not f["price"] or float(f["price"]) <= 0:
-                    ui.notify("Add the total price.", type="warning")
+                r = price()
+                if not r.ok:
+                    ui.notify(amount_message(r.error, "EUR"), type="warning")
                     return
-                it.status, it.price, it.currency = "booked", float(f["price"]), "EUR"
+                if r.big:
+                    return confirm("Check the price", f"That's €{to_major(r.minor, 'EUR'):,.0f}. Is that right?", "Yes, save it", "Fix it", lambda: done(r.minor))
+                done(r.minor)
+
+            def done(minor: int) -> None:
+                it.status, it.price, it.currency = "booked", to_major(minor, "EUR"), "EUR"
                 it.reference, it.note = (f["ref"] or "").strip() or None, (f["name"] or "").strip() or None
                 it.trust = "PENDING"
                 set_done(b, f"stay-{it.stop_id}", True)
