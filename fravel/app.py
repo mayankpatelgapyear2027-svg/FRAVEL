@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import Request
 from nicegui import app, ui
 
-from fravel import config, db
+from fravel import config, db, webapi
 from fravel.ui import components
 from fravel.ui.pages import other, start, trip, trip2
 
@@ -96,6 +96,7 @@ def _metrics() -> None:
 
 app.on_startup(db.engine)
 components.head()
+webapi.mount(app)  # /api for the website, and the website itself at /web (see web/README.md)
 
 
 def main() -> None:
