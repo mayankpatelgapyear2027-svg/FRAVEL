@@ -25,11 +25,27 @@ Open http://localhost:8080 and press **Open an example trip** to look around, or
 
 Keep secrets in environment variables only. `.env.example` lists them, and no key is in the code.
 
+## The website (`/web`) and its API (`/api`)
+
+The repository also holds the FRAVEL **website**: a single-page version of the planner (questionnaire, day-by-day
+trip, map, budget, bookings; 230 country looks; the redesign from `docs/prompts/website-redesign-prompt.md`). It also
+runs on its own as a Claude artifact. This app serves it at **http://localhost:8080/web/** and gives it an API at
+`/api` (`fravel/webapi`), so the work that needs a server happens here:
+
+- **AI trip writing** through a pluggable writer: Claude with `ANTHROPIC_API_KEY` (default), your own service with
+  `FRAVEL_WRITER=http` + `FRAVEL_WRITER_URL`, or `FRAVEL_WRITER=off`.
+- **Saved trips and share links**, only with `FRAVEL_WEB_CLOUD=1` (off by default: trips stay on the device).
+- **Map search and walking routes** with `FRAVEL_GEOAPIFY_KEY` (the key stays on the server).
+- **Email** of trip links: a slot that answers 501 until a mail service is wired in.
+
+See [web/README.md](web/README.md) for how the site is built, and [web/API.md](web/API.md) for the contract.
+
 ## Tests
 
 ```bash
-pytest tests/unit -q                       # 145 tests, under a second
-pytest -m e2e -q                           # 8 flows × 2 widths (1280 and 390 px) in Chromium
+pytest tests/unit -q                       # 236 tests, under a second (17 for the website API)
+pytest -m e2e -q                           # app flows at 1280 and 390 px, plus the website at /web with a stand-in AI writer
+python web/tests/check_site.py             # 19 checks on the website build (redesign brief §11)
 python tools/shots.py http://localhost:8080 docs/screens   # screenshots of every screen plus an overflow check
 ruff check fravel tests tools && mypy fravel
 ```
@@ -53,10 +69,12 @@ fravel/
   core/             pure logic, no UI: entry rules, dates, plan builder, legs + JR Pass, budget,
                     settle-up, to-do timeline, phases + Today, validation, export (JSON/ICS/HTML/PDF), trust
   ai/               optional Anthropic client + "Ideas" dialog
+  webapi/           /api for the website: writer slot (Anthropic | your HTTP service), saved trips, map proxy, email slot
   i18n/             en + es strings, RTL flag
   ui/               theme tokens, icons, illustration, components, pages
 tests/unit, tests/e2e
 tools/              build_seed.py (rebuilds data/), shots.py (screenshots)
+web/                the website: site/ (built), src/ (how it is built), original/, tests/check_site.py
 docs/screens/       screenshots at 1280 and 390 px
 ```
 

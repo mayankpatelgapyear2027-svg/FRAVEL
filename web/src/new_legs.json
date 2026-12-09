@@ -1,0 +1,107 @@
+{
+ "Tokio>Kioto": {
+  "rec": "A · Shinkansen Nozomi directo: la opción más rápida y sin transbordos.",
+  "opts": [
+   {
+    "l": "A · Shinkansen Nozomi (Tokaido)",
+    "fr": "Tokyo Station",
+    "to": "Kyoto Station",
+    "du": "~2 h 15 min",
+    "tx": 0,
+    "pp": 14370,
+    "cf": "Alta, asiento reservado",
+    "lg": "Maletas grandes: reservad asiento con espacio para equipaje",
+    "u": "https://smart-ex.jp/en/",
+    "st": "O",
+    "nt": "~¥14.370 con asiento reservado; ~¥13.500 sin reserva (consulta dic 2026, ekitan / japantrain)",
+    "dm": 135,
+    "cs": 3,
+    "rec": true
+   }
+  ]
+ },
+ "Tokio>Osaka": {
+  "rec": "A · Shinkansen Nozomi a Shin-Osaka y metro al centro.",
+  "opts": [
+   {
+    "l": "A · Shinkansen Nozomi a Shin-Osaka",
+    "fr": "Tokyo Station",
+    "to": "Shin-Osaka",
+    "du": "~2 h 30 min + metro",
+    "tx": 1,
+    "pp": 14720,
+    "cf": "Alta, asiento reservado",
+    "lg": "Maletas grandes: reservad asiento con espacio para equipaje",
+    "u": "https://smart-ex.jp/en/",
+    "st": "O",
+    "nt": "~¥14.720 con asiento reservado (consulta dic 2026, ekitan)",
+    "dm": 165,
+    "cs": 3,
+    "rec": true
+   }
+  ]
+ },
+ "Tokio>Hiroshima": {
+  "rec": "A · Shinkansen Nozomi directo (~4 h): mejor que el avión con los traslados.",
+  "opts": [
+   {
+    "l": "A · Shinkansen Nozomi (Tokaido + Sanyo)",
+    "fr": "Tokyo Station",
+    "to": "Hiroshima Station",
+    "du": "~4 h",
+    "tx": 0,
+    "pp": 19960,
+    "cf": "Alta, asiento reservado",
+    "lg": "Maletas grandes: reservad asiento con espacio para equipaje",
+    "u": "https://smart-ex.jp/en/",
+    "st": "O",
+    "nt": "~¥19.960 con asiento reservado (consulta dic 2026, ekitan)",
+    "dm": 240,
+    "cs": 3,
+    "rec": true
+   }
+  ]
+ },
+ "Tokio>Kanazawa": {
+  "rec": "A · Hokuriku Shinkansen directo (Kagayaki).",
+  "opts": [
+   {
+    "l": "A · Hokuriku Shinkansen (Kagayaki)",
+    "fr": "Tokyo Station",
+    "to": "Kanazawa Station",
+    "du": "~2 h 30 min–3 h",
+    "tx": 0,
+    "pp": 14780,
+    "cf": "Alta, asiento reservado",
+    "lg": "Espacio en el vagón",
+    "u": "https://www.eki-net.com/",
+    "st": "O",
+    "nt": "Tokio–Kanazawa ¥14.780 (feb 2026)",
+    "dm": 165,
+    "cs": 3,
+    "rec": true
+   }
+  ]
+ },
+ "Hakone>Kioto": {
+  "rec": "A · Hakone Tozan a Odawara y Shinkansen Hikari a Kioto.",
+  "opts": [
+   {
+    "l": "A · Hakone Tozan + Shinkansen Hikari",
+    "fr": "Hakone-Yumoto",
+    "to": "Kyoto Station",
+    "du": "~2 h 30 min con transbordo",
+    "tx": 1,
+    "pp": 12460,
+    "cf": "Alta, asiento reservado",
+    "lg": "Maletas: transbordo en Odawara",
+    "u": "https://smart-ex.jp/en/",
+    "st": "O",
+    "nt": "Odawara–Kioto ~¥12.100 con asiento reservado (consulta dic 2026, ekitan) + Hakone-Yumoto–Odawara ¥360. Solo algunos Hikari paran en Odawara",
+    "dm": 150,
+    "cs": 3,
+    "rec": true
+   }
+  ]
+ }
+}
