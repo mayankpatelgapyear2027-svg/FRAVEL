@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import shutil
 import subprocess
@@ -64,6 +65,8 @@ def build() -> pathlib.Path:
     for d in ("data", "i18n"):
         shutil.copytree(ORIG / d, SITE / d, dirs_exist_ok=True)
     shutil.copytree(SRC / "python", SITE / "py", dirs_exist_ok=True)
+    # the artifact host does not serve .py files: the page loads the source wrapped as a JSON string
+    (SITE / "py" / "planner_core.json").write_text(json.dumps((SRC / "python" / "planner_core.py").read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copytree(SRC / "fonts", SITE / "fonts", dirs_exist_ok=True)
     (SITE / "config.js").write_text(CONFIG_JS, encoding="utf-8")
     return SITE / "index.html"

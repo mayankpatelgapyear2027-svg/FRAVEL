@@ -2452,12 +2452,12 @@ __pyUI=()=>{try{if(typeof document==='undefined'||!document.body)return;
  const ui=()=>{document.body?__pyUI():document.addEventListener('DOMContentLoaded',__pyUI,{once:!0})};ui();
  try{
   const srcs=['https://cdn.jsdelivr.net/pyodide/v'+__PYV+'/full/','https://cdn.jsdelivr.net/npm/pyodide@'+__PYV+'/'];let py=null,err=null;
-  const code=Promise.all(['py/planner_core.py','py/en_data.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+': '+r.status);return r.text()})));code.catch(()=>{});
+  const code=Promise.all(['py/planner_core.json','py/en_data.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+': '+r.status);return r.text()})));code.catch(()=>{});
   for(const base of srcs){try{
    if(typeof loadPyodide!=='function')await new Promise((res,rej)=>{const s=document.createElement('script');s.src=base+'pyodide.js';s.onload=res;s.onerror=()=>rej(new Error('pyodide.js from '+base));document.head.appendChild(s)});
    py=await loadPyodide({indexURL:base});break}catch(x){err=x}}
   if(!py)throw err||new Error('Pyodide');
-  const [src,data]=await code;__pySrc=src;
+  const [srcJ,data]=await code;const src=JSON.parse(srcJ);__pySrc=src;
   py.FS.mkdirTree('/home/pyodide/app');py.FS.writeFile('/home/pyodide/app/planner_core.py',src);
   py.runPython('import sys\nif "/home/pyodide/app" not in sys.path: sys.path.insert(0, "/home/pyodide/app")');
   const m=py.pyimport('planner_core');__pyInfo=JSON.parse(m.init(data));const A=m.API,f=n=>{const g=A.get(n);return (...x)=>g(...x)};
